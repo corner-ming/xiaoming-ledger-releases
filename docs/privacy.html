@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小明記帳 — 隱私權政策 / Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #111318;
+      --muted: #5c6370;
+      --line: #e4e7ec;
+      --accent: #ff5a1f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d0f12;
+        --surface: #15181e;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --line: #252a34;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: var(--text);
+      color: var(--surface);
+    }
+    h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+    p, li {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 6px 0 0;
+    }
+    li:last-child, p:last-child { margin-bottom: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span><span id="brandName">小明記帳</span></div>
+      <div class="lang-toggle" role="tablist" aria-label="Language">
+        <button id="btnZh" class="active" onclick="setLang('zh')">繁體中文</button>
+        <button id="btnEn" onclick="setLang('en')">English</button>
+      </div>
+    </header>
+
+    <main id="contentZh">
+      <h1>隱私權政策</h1>
+      <div class="meta">最後更新日期：2026 年 12 月 21 日 · 版本：2026.12 · 應用程式：com.xiaoming.ledger</div>
+
+      <section class="card">
+        <h2>1. 本機優先原則</h2>
+        <p>「小明記帳」（以下簡稱本應用）採取嚴格的離線本機優先架構。您的所有帳務明細、帳戶餘額、預算設定、存錢罐目標、電子發票載具與分類資料，皆僅儲存於您的裝置本機儲存空間中，不會自動上傳至任何第三方伺服器。</p>
+      </section>
+
+      <section class="card">
+        <h2>2. 權限使用說明</h2>
+        <ul>
+          <li><strong>相機／相簿（選用）</strong>：僅供電子發票 QR Code 掃描、收據 OCR 辨識與交易附件照片儲存，所有影像辨識皆於裝置本機（Google ML Kit）執行。</li>
+          <li><strong>通知存取權與無障礙服務（僅限官網直裝版，選用）</strong>：Google Play 商店版本不含通知存取權與無障礙服務，不讀取其他應用程式的通知內容或螢幕畫面。</li>
+          <li><strong>生物辨識（選用）</strong>：僅呼叫 Android 系統層級驗證結果解鎖畫面，本應用不會取得或儲存您的指紋或臉部特徵。</li>
+          <li><strong>網路連線</strong>：僅用於您主動啟用的 Google Drive 備份、公開匯率更新與財政部電子發票公開開獎號碼查詢。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. 雲端同步與端對端加密</h2>
+        <p>若您選擇啟用 Google Drive 雲端同步，本應用會先以您設定的密碼在裝置端進行 AES 加密，再上傳至您個人 Google Drive 的專屬隱藏資料夾（<code>appDataFolder</code>）。開發者與任何外部人員皆無法讀取您的明文帳本資料。</p>
+      </section>
+
+      <section class="card">
+        <h2>4. 無廣告與無第三方追蹤</h2>
+        <p>本應用不含任何廣告 SDK、行為分析追蹤工具或資料轉售行為。</p>
+      </section>
+
+      <section class="card">
+        <h2>5. 資料匯出與刪除權</h2>
+        <p>您可隨時於「設定 → 備份與資料」匯出 CSV／JSON 備份，或清除所有本機資料並解除安裝本應用。若曾啟用 Google Drive 備份，您也可於 Google 帳號安全性設定中隨時撤銷授權並刪除備份檔案。</p>
+      </section>
+
+      <section class="card">
+        <h2>6. 聯絡方式</h2>
+        <p>如對本隱私權政策有任何疑問，請透過 GitHub 專案頁面聯繫開發者：<a href="https://github.com/corner-ming/xiaoming-ledger-releases/issues" target="_blank" rel="noopener">xiaoming-ledger-releases</a></p>
+      </section>
+    </main>
+
+    <main id="contentEn" class="hidden">
+      <h1>Privacy Policy</h1>
+      <div class="meta">Last updated: December 21, 2026 · Version: 2026.12 · Package: com.xiaoming.ledger</div>
+
+      <section class="card">
+        <h2>1. Local-First Principle</h2>
+        <p>Xiaoming Ledger is designed with a strict local-first architecture. All transactions, account balances, budgets, savings goals, invoice records, and categories are stored exclusively on your device and are never uploaded to third-party servers automatically.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. Permissions &amp; Data Usage</h2>
+        <ul>
+          <li><strong>Camera / Photos (Optional)</strong>: Used solely for e-invoice QR scanning, receipt OCR, and transaction photo attachments. Recognition runs on-device via Google ML Kit.</li>
+          <li><strong>Notification Access &amp; Accessibility Service</strong>: Not included in the Google Play edition. The Play version does not read notifications or screen content from other apps.</li>
+          <li><strong>Biometrics (Optional)</strong>: Handled solely by Android's system biometric prompt. The app never accesses or stores your biometric data.</li>
+          <li><strong>Internet Access</strong>: Used only for optional Google Drive backup, public currency exchange rates, and official Taiwan e-invoice draw number RSS lookups.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. Cloud Sync &amp; End-to-End Encryption</h2>
+        <p>If you opt in to Google Drive sync, your ledger data is encrypted on-device with AES using your passphrase before being stored in your personal Drive's hidden <code>appDataFolder</code>. Neither the developer nor any third party can read your unencrypted data.</p>
+      </section>
+
+      <section class="card">
+        <h2>4. No Ads &amp; No Tracking</h2>
+        <p>Xiaoming Ledger contains no advertising SDKs, analytics trackers, or data-broker integrations.</p>
+      </section>
+
+      <section class="card">
+        <h2>5. Data Export &amp; Deletion</h2>
+        <p>You may export your data (CSV/JSON) or clear all local data at any time from Settings → Backup &amp; Data, or simply uninstall the app. If you enabled Google Drive sync, you may revoke access and delete the backup in your Google Account settings.</p>
+      </section>
+
+      <section class="card">
+        <h2>6. Contact</h2>
+        <p>If you have any questions about this Privacy Policy, please reach out via GitHub Issues: <a href="https://github.com/corner-ming/xiaoming-ledger-releases/issues" target="_blank" rel="noopener">xiaoming-ledger-releases</a></p>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Xiaoming Ledger</span>
+      <a href="terms.html" id="termsLink">使用者服務條款 / Terms of Service</a>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const zh = lang === 'zh';
+      document.getElementById('contentZh').classList.toggle('hidden', !zh);
+      document.getElementById('contentEn').classList.toggle('hidden', zh);
+      document.getElementById('btnZh').classList.toggle('active', zh);
+      document.getElementById('btnEn').classList.toggle('active', !zh);
+      document.getElementById('brandName').textContent = zh ? '小明記帳' : 'Xiaoming Ledger';
+      document.documentElement.lang = zh ? 'zh-Hant' : 'en';
+    }
+  </script>
+</body>
+</html>
