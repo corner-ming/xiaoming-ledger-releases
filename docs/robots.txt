@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://corner-ming.github.io/xiaoming-ledger-releases/sitemap.xml
