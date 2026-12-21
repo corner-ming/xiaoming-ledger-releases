@@ -413,9 +413,60 @@
       color: var(--muted);
     }
     footer a:hover { color: var(--text); }
+
+    /* Interactive Motion */
+    .scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: var(--accent); z-index: 90; transition: width 0.08s linear; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .hero-plate { transform-style: preserve-3d; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+
+    /* Expense Triage / Budget Guard Mini-Game */
+    .triage-wrap { max-width: 600px; }
+    .budget-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
+    .budget-head strong { color: var(--text); font-family: var(--serif-en); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .budget-bar { height: 5px; width: 100%; background: var(--surface); border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
+    .budget-fill { height: 100%; width: 100%; background: var(--accent); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease; }
+    .ticket {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      border-radius: 8px;
+      padding: 26px 28px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .ticket.slide-left { transform: translateX(-28px) rotate(-1.5deg); opacity: 0; }
+    .ticket.slide-right { transform: translateX(28px) rotate(1.5deg); opacity: 0; }
+    .ticket-cat { font-family: var(--serif-en); font-style: italic; font-size: 14px; color: var(--subtle); margin-bottom: 2px; }
+    .ticket-name { font-family: var(--serif-zh); font-size: 21px; font-weight: 500; letter-spacing: 0.02em; }
+    .ticket-amt { font-family: var(--serif-en); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ticket-amt.income { color: #2f7d4d; }
+    .triage-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .triage-btn {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+    }
+    .triage-btn:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+    .triage-btn.record { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .triage-btn.record:hover { opacity: 0.92; }
+    .triage-status { margin-top: 12px; font-size: 13px; color: var(--muted); min-height: 20px; }
+    .triage-reset { margin-top: 10px; border: 0; background: transparent; padding: 0 0 2px; border-bottom: 1px solid var(--line-strong); color: var(--text); font-size: 13px; cursor: pointer; }
+    .triage-reset:hover { color: var(--accent); border-color: var(--accent); }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <div class="nav-shell">
     <nav class="nav" id="topNav" aria-label="Primary navigation">
       <a class="back-home" id="backHome" href="https://corner-ming.github.io/">← 玉米先生</a>
@@ -509,7 +560,31 @@
       </div>
     </section>
 
-    <section class="contact">
+    <section class="section reveal" id="budgetGame">
+      <div class="section-label" id="gameLabel">預算快篩</div>
+      <div class="triage-wrap">
+        <div class="budget-head">
+          <span id="budgetTitle">剩餘預算</span>
+          <strong id="budgetRemain">$3,000</strong>
+        </div>
+        <div class="budget-bar"><div class="budget-fill" id="budgetFill"></div></div>
+        <div class="ticket" id="ticketCard">
+          <div>
+            <div class="ticket-cat" id="ticketCat">—</div>
+            <div class="ticket-name" id="ticketName">—</div>
+          </div>
+          <div class="ticket-amt" id="ticketAmt">$0</div>
+        </div>
+        <div class="triage-actions">
+          <button class="triage-btn" type="button" id="btnSkip" onclick="playTriage('skip')">← 略過省下</button>
+          <button class="triage-btn record" type="button" id="btnRecord" onclick="playTriage('record')">記一筆 →</button>
+        </div>
+        <div class="triage-status" id="triageStatus"></div>
+        <button class="triage-reset" type="button" id="triageReset" onclick="initTriage()">重新開始</button>
+      </div>
+    </section>
+
+    <section class="contact reveal">
       <div>
         <h2 id="supportTitle">支援與文件</h2>
         <p id="supportDesc">問題回報、建議或隱私權相關疑問，歡迎直接聯繫。</p>
@@ -584,7 +659,118 @@
 
     window.addEventListener('scroll', () => {
       document.getElementById('topNav').classList.toggle('scrolled', window.scrollY > 18);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+      document.getElementById('scrollProgress').style.width = pct + '%';
     }, { passive: true });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.section, .reveal').forEach(el => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+
+    // Subtle 3D tilt on hero plate
+    const heroPlate = document.querySelector('.hero-plate');
+    if (heroPlate) {
+      heroPlate.addEventListener('mousemove', e => {
+        const r = heroPlate.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        heroPlate.style.transform = `perspective(900px) rotateY(${(x * 5).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg)`;
+      });
+      heroPlate.addEventListener('mouseleave', () => { heroPlate.style.transform = ''; });
+    }
+
+    // Expense Triage Mini-Game
+    const TICKET_POOL = [
+      { zh: '捷運月票', en: 'Transit Pass', cat: 'Necessary', amt: -1200, need: true },
+      { zh: '深夜鹹酥雞', en: 'Late-Night Snack', cat: 'Impulse', amt: -260, need: false },
+      { zh: '發票中獎', en: 'Invoice Prize', cat: 'Income', amt: 500, need: true },
+      { zh: '超商鮮奶', en: 'Fresh Milk', cat: 'Grocery', amt: -95, need: true },
+      { zh: '限量聯名公仔', en: 'Collectible Figure', cat: 'Impulse', amt: -1800, need: false },
+      { zh: '手沖咖啡', en: 'Pour-Over Coffee', cat: 'Treat', amt: -150, need: false },
+      { zh: '設計年鑑書', en: 'Design Book', cat: 'Learning', amt: -480, need: false },
+      { zh: '兼職稿費', en: 'Freelance Fee', cat: 'Income', amt: 900, need: true },
+      { zh: '電信月租費', en: 'Phone Bill', cat: 'Necessary', amt: -499, need: true },
+      { zh: '無痛退款', en: 'Order Refund', cat: 'Income', amt: 320, need: true }
+    ];
+    let tDeck = [], tIdx = 0, tBudget = 3000, tNeedMiss = 0, tAnimating = false;
+    const T_MAX = 3000;
+
+    function initTriage() {
+      tDeck = [...TICKET_POOL].sort(() => Math.random() - 0.5);
+      tIdx = 0; tBudget = 3000; tNeedMiss = 0; tAnimating = false;
+      document.getElementById('btnSkip').disabled = false;
+      document.getElementById('btnRecord').disabled = false;
+      document.getElementById('triageStatus').textContent = currentLang === 'zh'
+        ? '提示：保留必要支出與收入，別讓預算爆表（可用 ← / → 鍵）。'
+        : 'Tip: Record essentials & income, skip impulse buys (← / → keys work).';
+      updateBudgetUi();
+      renderTicket();
+    }
+
+    function updateBudgetUi() {
+      const remEl = document.getElementById('budgetRemain');
+      remEl.textContent = (tBudget < 0 ? '-$' : '$') + Math.abs(tBudget).toLocaleString();
+      const fill = document.getElementById('budgetFill');
+      const pct = Math.max(0, Math.min(100, (tBudget / T_MAX) * 100));
+      fill.style.width = pct + '%';
+      fill.style.background = tBudget < 0 ? '#b91c1c' : (pct < 35 ? '#d97706' : 'var(--accent)');
+    }
+
+    function renderTicket() {
+      const card = document.getElementById('ticketCard');
+      if (tIdx >= tDeck.length) {
+        const grade = (tBudget >= 1000 && tNeedMiss === 0) ? 'S' : (tBudget >= 0 ? 'A' : 'B');
+        document.getElementById('ticketCat').textContent = 'Result · ' + grade;
+        document.getElementById('ticketName').textContent = currentLang === 'zh' ? '本月結算完成' : 'Month Settled';
+        document.getElementById('ticketAmt').textContent = (tBudget < 0 ? '-$' : '$') + Math.abs(tBudget).toLocaleString();
+        document.getElementById('ticketAmt').className = 'ticket-amt' + (tBudget >= 0 ? ' income' : '');
+        document.getElementById('btnSkip').disabled = true;
+        document.getElementById('btnRecord').disabled = true;
+        document.getElementById('triageStatus').textContent = currentLang === 'zh'
+          ? `評級 ${grade} · 剩餘 $${tBudget.toLocaleString()} · 漏記必要/收入 ${tNeedMiss} 筆`
+          : `Grade ${grade} · Remaining $${tBudget.toLocaleString()} · Missed ${tNeedMiss}`;
+        return;
+      }
+      const item = tDeck[tIdx];
+      card.classList.remove('slide-left', 'slide-right');
+      document.getElementById('ticketCat').textContent = `${tIdx + 1}/${tDeck.length} · ${item.cat}`;
+      document.getElementById('ticketName').textContent = currentLang === 'zh' ? item.zh : item.en;
+      const amtEl = document.getElementById('ticketAmt');
+      amtEl.textContent = (item.amt > 0 ? '+$' : '-$') + Math.abs(item.amt).toLocaleString();
+      amtEl.className = 'ticket-amt' + (item.amt > 0 ? ' income' : '');
+    }
+
+    function playTriage(action) {
+      if (tAnimating || tIdx >= tDeck.length) return;
+      tAnimating = true;
+      const item = tDeck[tIdx];
+      const card = document.getElementById('ticketCard');
+      card.classList.add(action === 'skip' ? 'slide-left' : 'slide-right');
+      if (action === 'record') {
+        tBudget += item.amt;
+      } else if (item.need) {
+        tNeedMiss++;
+      }
+      updateBudgetUi();
+      setTimeout(() => {
+        tIdx++;
+        renderTicket();
+        tAnimating = false;
+      }, 250);
+    }
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') playTriage('skip');
+      if (e.key === 'ArrowRight') playTriage('record');
+    });
+
+    initTriage();
   </script>
 </body>
 </html>
