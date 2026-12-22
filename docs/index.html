@@ -565,7 +565,8 @@
         <h1 id="heroTitle">小明記帳</h1>
         <p class="hero-desc" id="heroDesc">專為日常記帳速度與清晰度打造的極簡工具。離線本機優先、無廣告、無行為追蹤，整合多帳本、多幣別帳戶、台灣電子發票掃描對獎與淨資產長期趨勢分析。</p>
         <div class="hero-actions">
-          <a class="text-link" id="ctaDownload" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/download/v7.6.3/ledger-v7.6.3.apk" download="ledger-v7.6.3.apk">直接下載 APK (v7.6.3)</a>
+          <a class="text-link" id="ctaPlay" href="https://play.google.com/store/apps/details?id=com.xiaoming.ledger" target="_blank" rel="noopener">Google Play（封閉測試中）</a>
+          <a class="text-link subtle" id="ctaDownload" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/download/v7.6.3/ledger-v7.6.3.apk" download="ledger-v7.6.3.apk">直接下載 APK (v7.6.3)</a>
           <a class="text-link subtle" id="ctaReleases" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/latest" target="_blank" rel="noopener">版本紀錄</a>
           <a class="text-link subtle" id="ctaPrivacy" href="privacy.html">隱私權政策</a>
           <a class="text-link subtle" id="ctaTerms" href="terms.html">服務條款</a>
@@ -754,6 +755,7 @@
         ? '專為日常記帳速度與清晰度打造的極簡工具。離線本機優先、無廣告、無行為追蹤，整合多帳本、多幣別帳戶、台灣電子發票掃描對獎與淨資產長期趨勢分析。'
         : 'A minimal, local-first expense tracker built for speed and clarity—offline by default, zero ads, no tracking, with multi-currency accounts, on-device e-invoice OCR, and net worth insights.';
       updateDownloadLabel();
+      document.getElementById('ctaPlay').textContent = zh ? 'Google Play（封閉測試中）' : 'Google Play (Closed Test)';
       document.getElementById('ctaReleases').textContent = zh ? '版本紀錄' : 'Release Notes';
       document.getElementById('ctaPrivacy').textContent = zh ? '隱私權政策' : 'Privacy Policy';
       document.getElementById('ctaTerms').textContent = zh ? '服務條款' : 'Terms of Service';
