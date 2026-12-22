@@ -489,7 +489,8 @@
         <h1 id="heroTitle">小明記帳</h1>
         <p class="hero-desc" id="heroDesc">專為日常記帳速度與清晰度打造的極簡工具。離線本機優先、無廣告、無行為追蹤，整合多帳本、多幣別帳戶、台灣電子發票掃描對獎與淨資產長期趨勢分析。</p>
         <div class="hero-actions">
-          <a class="text-link" id="ctaDownload" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/latest" target="_blank" rel="noopener">下載最新版本</a>
+          <a class="text-link" id="ctaDownload" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/download/v7.6.3/ledger-v7.6.3.apk" download="ledger-v7.6.3.apk">直接下載 APK (v7.6.3)</a>
+          <a class="text-link subtle" id="ctaReleases" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/latest" target="_blank" rel="noopener">版本紀錄</a>
           <a class="text-link subtle" id="ctaPrivacy" href="privacy.html">隱私權政策</a>
           <a class="text-link subtle" id="ctaTerms" href="terms.html">服務條款</a>
         </div>
@@ -604,6 +605,14 @@
 
   <script>
     let currentLang = 'zh';
+    let latestVersion = 'v7.6.3';
+
+    function updateDownloadLabel() {
+      const zh = currentLang === 'zh';
+      document.getElementById('ctaDownload').textContent = zh
+        ? `直接下載 APK (${latestVersion})`
+        : `Download APK (${latestVersion})`;
+    }
 
     function setLang(lang) {
       currentLang = lang;
@@ -623,7 +632,8 @@
       document.getElementById('heroDesc').textContent = zh
         ? '專為日常記帳速度與清晰度打造的極簡工具。離線本機優先、無廣告、無行為追蹤，整合多帳本、多幣別帳戶、台灣電子發票掃描對獎與淨資產長期趨勢分析。'
         : 'A minimal, local-first expense tracker built for speed and clarity—offline by default, zero ads, no tracking, with multi-currency accounts, on-device e-invoice OCR, and net worth insights.';
-      document.getElementById('ctaDownload').textContent = zh ? '下載最新版本' : 'Latest Release';
+      updateDownloadLabel();
+      document.getElementById('ctaReleases').textContent = zh ? '版本紀錄' : 'Release Notes';
       document.getElementById('ctaPrivacy').textContent = zh ? '隱私權政策' : 'Privacy Policy';
       document.getElementById('ctaTerms').textContent = zh ? '服務條款' : 'Terms of Service';
 
@@ -771,6 +781,23 @@
     });
 
     initTriage();
+
+    fetch('https://api.github.com/repos/corner-ming/xiaoming-ledger-releases/releases/latest')
+      .then(r => r.ok ? r.json() : null)
+      .then(rel => {
+        if (!rel || !Array.isArray(rel.assets)) return;
+        const apk = rel.assets.find(a => a.name && a.name.toLowerCase().endsWith('.apk'));
+        if (!apk || !apk.browser_download_url) return;
+        if (rel.tag_name) {
+          latestVersion = rel.tag_name;
+          document.getElementById('heroEyebrow').textContent = `Android · Local-First Ledger · ${latestVersion}`;
+        }
+        const dl = document.getElementById('ctaDownload');
+        dl.href = apk.browser_download_url;
+        dl.setAttribute('download', apk.name);
+        updateDownloadLabel();
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
