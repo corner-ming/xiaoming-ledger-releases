@@ -420,18 +420,51 @@
     .reveal.in { opacity: 1; transform: translateY(0); }
     .hero-plate { transform-style: preserve-3d; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
 
-    /* Expense Triage / Budget Guard Mini-Game */
-    .triage-wrap { max-width: 600px; }
+    /* Interactive Ledger Studio (2-column Desktop Split) */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .studio-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    .mode-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface);
+      margin-bottom: 20px;
+    }
+    .mode-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .mode-tab.active {
+      background: var(--bg-elev);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
     .budget-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
     .budget-head strong { color: var(--text); font-family: var(--serif-en); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .budget-bar { height: 5px; width: 100%; background: var(--surface); border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
+    .budget-bar { height: 5px; width: 100%; background: var(--surface); border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
     .budget-fill { height: 100%; width: 100%; background: var(--accent); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease; }
     .ticket {
       border: 1px solid var(--line);
       background: var(--bg-elev);
       border-radius: 8px;
-      padding: 26px 28px;
-      margin-bottom: 16px;
+      padding: 24px 26px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -445,11 +478,12 @@
     .ticket-amt { font-family: var(--serif-en); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .ticket-amt.income { color: #2f7d4d; }
     .triage-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .sprint-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .triage-btn {
       border: 1px solid var(--line);
       background: var(--bg-elev);
       color: var(--text);
-      padding: 12px 16px;
+      padding: 12px 14px;
       border-radius: 8px;
       font-family: var(--sans);
       font-size: 13.5px;
@@ -463,6 +497,47 @@
     .triage-status { margin-top: 12px; font-size: 13px; color: var(--muted); min-height: 20px; }
     .triage-reset { margin-top: 10px; border: 0; background: transparent; padding: 0 0 2px; border-bottom: 1px solid var(--line-strong); color: var(--text); font-size: 13px; cursor: pointer; }
     .triage-reset:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Live Ledger Tape */
+    .ledger-tape {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      border-radius: 8px;
+      padding: 20px 22px;
+    }
+    .tape-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .tape-head span { font-size: 12.5px; color: var(--subtle); letter-spacing: 0.04em; text-transform: uppercase; }
+    .tape-head strong { font-family: var(--serif-en); font-style: italic; font-size: 15px; color: var(--muted); font-weight: 500; }
+    .tape-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 224px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tape-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13.5px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .tape-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .tape-item .amt { font-family: var(--serif-en); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .tape-item .amt.pos { color: #2f7d4d; }
+    .tape-empty { font-size: 13px; color: var(--subtle); padding: 26px 0; text-align: center; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -472,6 +547,7 @@
       <a class="back-home" id="backHome" href="https://corner-ming.github.io/">← 玉米先生</a>
       <div class="nav-center">
         <a href="#features" id="navFeatures" class="active">功能</a>
+        <a href="#budgetGame" id="navStudio">互動體驗</a>
         <a href="privacy.html" id="navPrivacy">隱私權</a>
         <a href="terms.html" id="navTerms">條款</a>
       </div>
@@ -562,26 +638,70 @@
     </section>
 
     <section class="section reveal" id="budgetGame">
-      <div class="section-label" id="gameLabel">預算快篩</div>
-      <div class="triage-wrap">
-        <div class="budget-head">
-          <span id="budgetTitle">剩餘預算</span>
-          <strong id="budgetRemain">$3,000</strong>
-        </div>
-        <div class="budget-bar"><div class="budget-fill" id="budgetFill"></div></div>
-        <div class="ticket" id="ticketCard">
-          <div>
-            <div class="ticket-cat" id="ticketCat">—</div>
-            <div class="ticket-name" id="ticketName">—</div>
+      <div>
+        <div class="section-label" id="gameLabel">記帳實驗室</div>
+        <p style="font-size:13px; color:var(--muted); margin:10px 0 0;" id="gameSub">體驗小明記帳的快篩決策與極速算帳節奏，右側同步記錄每一筆明細。</p>
+      </div>
+      <div class="studio-grid">
+        <div>
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab active" id="tabTriage" onclick="switchStudioMode('triage')">預算快篩</button>
+            <button type="button" class="mode-tab" id="tabSprint" onclick="switchStudioMode('sprint')">30 秒極速算帳</button>
           </div>
-          <div class="ticket-amt" id="ticketAmt">$0</div>
+
+          <div id="paneTriage">
+            <div class="budget-head">
+              <span id="budgetTitle">剩餘預算</span>
+              <strong id="budgetRemain">$3,000</strong>
+            </div>
+            <div class="budget-bar"><div class="budget-fill" id="budgetFill"></div></div>
+            <div class="ticket" id="ticketCard">
+              <div>
+                <div class="ticket-cat" id="ticketCat">—</div>
+                <div class="ticket-name" id="ticketName">—</div>
+              </div>
+              <div class="ticket-amt" id="ticketAmt">$0</div>
+            </div>
+            <div class="triage-actions">
+              <button class="triage-btn" type="button" id="btnSkip" onclick="playTriage('skip')">← 略過省下</button>
+              <button class="triage-btn record" type="button" id="btnRecord" onclick="playTriage('record')">記一筆 →</button>
+            </div>
+            <div class="triage-status" id="triageStatus"></div>
+            <button class="triage-reset" type="button" id="triageReset" onclick="initTriage()">重新開始</button>
+          </div>
+
+          <div id="paneSprint" class="hidden">
+            <div class="budget-head">
+              <span id="sprintMeta">剩餘時間 · 30s</span>
+              <strong id="sprintScore">0 分</strong>
+            </div>
+            <div class="budget-bar"><div class="budget-fill" id="sprintFill"></div></div>
+            <div class="ticket">
+              <div>
+                <div class="ticket-cat" id="sprintCat">Quick Tally</div>
+                <div class="ticket-name" id="sprintPrompt">按下開始挑戰極速心算記帳</div>
+              </div>
+              <div class="ticket-amt" id="sprintStreak">×0</div>
+            </div>
+            <div class="sprint-choices" id="sprintChoices">
+              <button class="triage-btn" type="button" disabled>—</button>
+              <button class="triage-btn" type="button" disabled>—</button>
+              <button class="triage-btn" type="button" disabled>—</button>
+            </div>
+            <div class="triage-status" id="sprintStatus"></div>
+            <button class="triage-reset" type="button" id="sprintStartBtn" onclick="startSprint()">開始 30 秒挑戰</button>
+          </div>
         </div>
-        <div class="triage-actions">
-          <button class="triage-btn" type="button" id="btnSkip" onclick="playTriage('skip')">← 略過省下</button>
-          <button class="triage-btn record" type="button" id="btnRecord" onclick="playTriage('record')">記一筆 →</button>
-        </div>
-        <div class="triage-status" id="triageStatus"></div>
-        <button class="triage-reset" type="button" id="triageReset" onclick="initTriage()">重新開始</button>
+
+        <aside class="ledger-tape" aria-label="Live ledger tape">
+          <div class="tape-head">
+            <span id="tapeTitle">本機即時帳本明細</span>
+            <strong id="tapeCount">0 entries</strong>
+          </div>
+          <ul class="tape-list" id="tapeList">
+            <li class="tape-empty" id="tapeEmpty">尚未記帳 — 在左側記下一筆即可即時顯示</li>
+          </ul>
+        </aside>
       </div>
     </section>
 
@@ -623,6 +743,7 @@
       document.getElementById('btnEn').classList.toggle('active', !zh);
       document.getElementById('backHome').textContent = zh ? '← 玉米先生' : '← Mr.corn';
       document.getElementById('navFeatures').textContent = zh ? '功能' : 'Features';
+      document.getElementById('navStudio').textContent = zh ? '互動體驗' : 'Studio';
       document.getElementById('navPrivacy').textContent = zh ? '隱私權' : 'Privacy';
       document.getElementById('navTerms').textContent = zh ? '條款' : 'Terms';
 
@@ -645,6 +766,19 @@
       pl.classList.toggle('en', !zh);
       pl.textContent = zh ? '視覺色票' : 'Color Palette';
       document.getElementById('swatchNote').textContent = zh ? '點擊色塊可複製 HEX 色碼' : 'Tap any swatch to copy its HEX code';
+
+      document.getElementById('gameLabel').textContent = zh ? '記帳實驗室' : 'Ledger Studio';
+      document.getElementById('gameSub').textContent = zh
+        ? '體驗小明記帳的快篩決策與極速算帳節奏，右側同步記錄每一筆明細。'
+        : 'Try quick expense triage or the 30s tally sprint—entries log live on the right.';
+      document.getElementById('tabTriage').textContent = zh ? '預算快篩' : 'Budget Triage';
+      document.getElementById('tabSprint').textContent = zh ? '30 秒極速算帳' : '30s Tally Sprint';
+      document.getElementById('budgetTitle').textContent = zh ? '剩餘預算' : 'Remaining';
+      document.getElementById('btnSkip').textContent = zh ? '← 略過省下' : '← Skip';
+      document.getElementById('btnRecord').textContent = zh ? '記一筆 →' : 'Record →';
+      document.getElementById('triageReset').textContent = zh ? '重新開始' : 'Reset';
+      document.getElementById('tapeTitle').textContent = zh ? '本機即時帳本明細' : 'Live Local Ledger';
+      document.getElementById('sprintStartBtn').textContent = zh ? '開始 30 秒挑戰' : 'Start 30s Sprint';
 
       const st = document.getElementById('supportTitle');
       st.classList.toggle('en', !zh);
@@ -709,11 +843,39 @@
       { zh: '無痛退款', en: 'Order Refund', cat: 'Income', amt: 320, need: true }
     ];
     let tDeck = [], tIdx = 0, tBudget = 3000, tNeedMiss = 0, tAnimating = false;
+    let tapeEntries = [];
     const T_MAX = 3000;
+
+    function addTapeEntry(label, amt) {
+      tapeEntries.unshift({ label, amt });
+      renderTape();
+    }
+
+    function renderTape() {
+      const list = document.getElementById('tapeList');
+      document.getElementById('tapeCount').textContent = `${tapeEntries.length} ${tapeEntries.length === 1 ? 'entry' : 'entries'}`;
+      if (!tapeEntries.length) {
+        list.innerHTML = `<li class="tape-empty">${currentLang === 'zh' ? '尚未記帳 — 在左側記下一筆即可即時顯示' : 'No entries yet — record an item on the left'}</li>`;
+        return;
+      }
+      list.innerHTML = tapeEntries.slice(0, 12).map(e =>
+        `<li class="tape-item"><span>${e.label}</span><span class="amt ${e.amt > 0 ? 'pos' : ''}">${e.amt > 0 ? '+$' : '-$'}${Math.abs(e.amt).toLocaleString()}</span></li>`
+      ).join('');
+    }
+
+    function switchStudioMode(mode) {
+      const isTriage = mode === 'triage';
+      document.getElementById('tabTriage').classList.toggle('active', isTriage);
+      document.getElementById('tabSprint').classList.toggle('active', !isTriage);
+      document.getElementById('paneTriage').classList.toggle('hidden', !isTriage);
+      document.getElementById('paneSprint').classList.toggle('hidden', isTriage);
+    }
 
     function initTriage() {
       tDeck = [...TICKET_POOL].sort(() => Math.random() - 0.5);
       tIdx = 0; tBudget = 3000; tNeedMiss = 0; tAnimating = false;
+      tapeEntries = [];
+      renderTape();
       document.getElementById('btnSkip').disabled = false;
       document.getElementById('btnRecord').disabled = false;
       document.getElementById('triageStatus').textContent = currentLang === 'zh'
@@ -764,6 +926,7 @@
       card.classList.add(action === 'skip' ? 'slide-left' : 'slide-right');
       if (action === 'record') {
         tBudget += item.amt;
+        addTapeEntry(currentLang === 'zh' ? item.zh : item.en, item.amt);
       } else if (item.need) {
         tNeedMiss++;
       }
@@ -781,6 +944,76 @@
     });
 
     initTriage();
+
+    // 30s Quick Tally Sprint
+    const SPRINT_ITEMS = [
+      ['便當', 'Bento', 110], ['美式咖啡', 'Americano', 65], ['捷運', 'Metro', 35],
+      ['鮮奶', 'Milk', 92], ['午餐麵食', 'Noodles', 135], ['手搖飲', 'Tea', 55],
+      ['超商飯糰', 'Onigiri', 42], ['書本', 'Book', 320], ['計程車', 'Taxi', 185]
+    ];
+    let sTimer = null, sTime = 30, sScore = 0, sStreak = 0, sAns = 0, sLabel = '';
+
+    function startSprint() {
+      clearInterval(sTimer);
+      sTime = 30; sScore = 0; sStreak = 0;
+      tapeEntries = [];
+      renderTape();
+      document.getElementById('sprintStatus').textContent = '';
+      nextSprintQ();
+      sTimer = setInterval(() => {
+        sTime--;
+        document.getElementById('sprintMeta').textContent = (currentLang === 'zh' ? '剩餘時間 · ' : 'Time · ') + sTime + 's';
+        document.getElementById('sprintFill').style.width = Math.max(0, (sTime / 30) * 100) + '%';
+        if (sTime <= 0) {
+          clearInterval(sTimer);
+          sTimer = null;
+          document.querySelectorAll('#sprintChoices button').forEach(b => b.disabled = true);
+          document.getElementById('sprintPrompt').textContent = currentLang === 'zh' ? '時間到！' : 'Time is up!';
+          document.getElementById('sprintStatus').textContent = currentLang === 'zh'
+            ? `總分 ${sScore} 分 · 最高連擊 ×${sStreak}`
+            : `Score ${sScore} · Streak ×${sStreak}`;
+        }
+      }, 1000);
+    }
+
+    function nextSprintQ() {
+      const a = SPRINT_ITEMS[Math.floor(Math.random() * SPRINT_ITEMS.length)];
+      let b = SPRINT_ITEMS[Math.floor(Math.random() * SPRINT_ITEMS.length)];
+      while (b[0] === a[0]) b = SPRINT_ITEMS[Math.floor(Math.random() * SPRINT_ITEMS.length)];
+      sAns = a[2] + b[2];
+      sLabel = currentLang === 'zh' ? `${a[0]} + ${b[0]}` : `${a[1]} + ${b[1]}`;
+      document.getElementById('sprintPrompt').textContent = currentLang === 'zh'
+        ? `${a[0]} $${a[2]} + ${b[0]} $${b[2]}`
+        : `${a[1]} $${a[2]} + ${b[1]} $${b[2]}`;
+      document.getElementById('sprintScore').textContent = currentLang === 'zh' ? `${sScore} 分` : `${sScore} pts`;
+      document.getElementById('sprintStreak').textContent = `×${sStreak}`;
+      const opts = new Set([sAns]);
+      while (opts.size < 3) {
+        const delta = (Math.floor(Math.random() * 5) - 2) * 10 || 15;
+        if (sAns + delta > 0) opts.add(sAns + delta);
+      }
+      const arr = [...opts].sort(() => Math.random() - 0.5);
+      const wrap = document.getElementById('sprintChoices');
+      wrap.innerHTML = '';
+      arr.forEach(v => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'triage-btn';
+        btn.textContent = `$${v}`;
+        btn.onclick = () => {
+          if (!sTimer) return;
+          if (v === sAns) {
+            sStreak++;
+            sScore += 10 + sStreak * 2;
+            addTapeEntry(sLabel, -sAns);
+          } else {
+            sStreak = 0;
+          }
+          nextSprintQ();
+        };
+        wrap.appendChild(btn);
+      });
+    }
 
     fetch('https://api.github.com/repos/corner-ming/xiaoming-ledger-releases/releases/latest')
       .then(r => r.ok ? r.json() : null)
