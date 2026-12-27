@@ -1,155 +1,784 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>小明記帳 — 離線本機優先的極簡記帳工具</title>
-<meta name="description" content="小明記帳（Xiaoming Ledger）是一款極簡、離線本機優先、無廣告的 Android 日常記帳與資產管理應用，由玉米先生獨立開發。" />
-<link rel="canonical" href="https://corner-ming.github.io/xiaoming-ledger-releases/" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181715'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f6f5f0' font-family='serif'%3E明%3C/text%3E%3C/svg%3E" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="小明記帳 — 離線本機優先的極簡記帳工具" />
-<meta property="og:description" content="極簡、離線本機優先、無廣告的 Android 日常記帳與資產管理應用。" />
-<meta property="og:url" content="https://corner-ming.github.io/xiaoming-ledger-releases/" />
-<meta property="og:locale" content="zh_TW" />
-<meta property="og:image" content="https://corner-ming.github.io/xiaoming-ledger-releases/images/home.jpg" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Xiaoming Ledger — Minimal Local-First Expense Tracker" />
-<meta name="twitter:description" content="Minimal, offline-first, ad-free Android expense tracker and asset manager by Mr.corn." />
-<meta name="twitter:image" content="https://corner-ming.github.io/xiaoming-ledger-releases/images/home.jpg" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"小明記帳","alternateName":"Xiaoming Ledger","operatingSystem":"Android","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"url":"https://corner-ming.github.io/xiaoming-ledger-releases/","author":{"@type":"Person","name":"玉米先生","alternateName":"Mr.corn","url":"https://corner-ming.github.io/"}}</script>
-<style>
-:root{--bg:#f6f5f0;--bg-elev:#fbfaf6;--text:#181715;--muted:#6f6a61;--faint:#a39c90;--line:#e6e2d8;--accent:#c2522b;--accent-soft:rgba(194,82,43,.08);--serif-en:"Cormorant Garamond",serif;--serif-zh:"Noto Serif TC",serif;--sans:"Inter","Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--container:1360px;--pad:clamp(24px,6vw,88px)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}::selection{background:var(--text);color:var(--bg)}
-.container{max-width:var(--container);margin:0 auto;padding:0 var(--pad)}
-.topbar{position:fixed;top:0;left:0;right:0;z-index:50;padding:14px 0;background:rgba(246,245,240,.97);border-bottom:1px solid var(--line)}
-.topbar-inner{max-width:var(--container);margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:20px}
-.back-link{font-size:13px;color:var(--muted);white-space:nowrap}.topbar nav{display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);font-size:13px}.topbar nav a{color:var(--muted);white-space:nowrap}.topbar nav a:hover{color:var(--text)}
-.lang-toggle{display:flex;gap:8px;font-size:12.5px;color:var(--faint)}.lang-toggle button{background:none;border:0;padding:4px 2px;font:inherit;color:var(--faint);cursor:pointer}.lang-toggle button.active{color:var(--text);font-weight:600}
-section{padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--line)}
-.section{display:grid;grid-template-columns:220px 1fr;gap:clamp(24px,5vw,72px)}
-.section-title{font-size:28px;font-weight:700;margin:0;line-height:1.4}
-.hero{padding:150px 0 clamp(64px,9vw,100px);border-top:0}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,6vw,88px);align-items:center}
-.eyebrow{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 22px;font-weight:600}
-.hero h1{font-family:var(--serif-zh);font-weight:700;font-size:clamp(56px,8.5vw,104px);line-height:1.05;margin:0 0 22px}
-.hero-slogan{font-size:clamp(24px,3vw,34px);line-height:1.45;margin:0 0 16px;font-weight:700}
-.hero-desc{color:var(--muted);font-size:17px;max-width:620px;margin:0 0 34px}
-.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;font-size:15px;font-weight:600;border:1px solid var(--text)}
-.btn-primary{background:var(--text);color:var(--bg)}.btn-primary:hover{background:var(--accent);border-color:var(--accent)}
-.btn-secondary{background:transparent;color:var(--text)}.btn-secondary:hover{background:var(--bg-elev)}
-.hero-links{display:flex;flex-wrap:wrap;gap:22px;margin-top:24px;font-size:13.5px}.hero-links a{color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:2px}
-.hero-plate{border:1px solid var(--line);border-radius:28px;background:#fff;overflow:hidden;justify-self:end;width:min(100%,380px)}
-.hero-plate img{width:100%;height:auto;display:block}
-.download-card,.developer-card{border:1px solid var(--line);border-radius:24px;background:var(--bg-elev);padding:clamp(28px,4vw,48px)}
-.download-info{font-size:clamp(22px,3vw,30px);font-weight:700;margin:0 0 22px}
-.download-note{color:var(--muted);margin:20px 0 0;max-width:760px}
-.checksum{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.checksum summary{cursor:pointer;color:var(--muted);font-size:14px}.checksum code{display:block;margin-top:12px;font-size:12.5px;word-break:break-all;color:var(--muted)}
-.developer-card{max-width:920px}.developer-card p{font-size:17px;line-height:1.8;margin:0 0 20px}.developer-card p:last-child{margin-bottom:0}
-.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(40px,6vw,88px)}
-.feature-row{padding:28px 0 32px;border-top:1px solid var(--line)}
-.feature-row strong{font-size:24px;font-weight:700;line-height:1.4;display:block}
-.feature-row ul{margin:14px 0 0;padding-left:20px;color:var(--muted)}.feature-row li{margin:0 0 10px}.feature-row li::marker{color:var(--accent)}
-.section-lede{color:var(--muted);margin:0 0 8px}
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.5vw,28px)}
-.shot{margin:0}.shot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:22px;background:#fff}
-.shot figcaption{text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
-.palette-details{margin-top:36px}.palette-details summary{cursor:pointer;color:var(--muted);font-size:14px}
-.swatches{display:flex;gap:12px;margin-top:18px}.swatch{width:64px;height:44px;border:1px solid var(--line);border-radius:12px;cursor:pointer}.swatch-note{color:var(--faint);font-size:13px;margin-top:10px}
-.studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px)}
-.studio-card{border:1px solid var(--line);border-radius:24px;background:var(--bg-elev);padding:clamp(26px,3.5vw,40px)}
-.studio-card h3{font-size:24px;margin:0 0 8px}.studio-card p{color:var(--muted);margin:0 0 20px}
-.ticket{border:1px dashed var(--line);border-radius:16px;padding:20px;margin-bottom:20px;background:var(--bg)}.ticket .cat{font-size:13px;color:var(--accent);margin:0 0 6px;font-weight:600}.ticket .item{font-size:26px;margin:0;color:var(--text);font-weight:700}.ticket .amt{font-size:20px;margin:6px 0 0;color:var(--text)}
-.studio-actions{display:flex;gap:12px;flex-wrap:wrap}.studio-btn{min-height:48px;padding:10px 22px;border-radius:999px;border:1px solid var(--text);background:transparent;font:inherit;font-weight:600;cursor:pointer}.studio-btn.solid{background:var(--text);color:var(--bg)}
-.budget{font-size:30px;margin:0 0 16px;color:var(--text);font-weight:700}.tape{list-style:none;margin:0;padding:0}.tape li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);color:var(--muted)}
-.faq-list{max-width:920px}.faq-item{border-top:1px solid var(--line)}.faq-item:last-child{border-bottom:1px solid var(--line)}
-.faq-item summary{cursor:pointer;font-size:20px;font-weight:700;padding:18px 0;list-style:none}.faq-item summary::-webkit-details-marker{display:none}
-.faq-item p{color:var(--muted);margin:0 0 20px;max-width:800px}
-.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,36px)}
-.contact-card{border-top:1px solid var(--line);padding-top:22px}.contact-card h3{font-size:22px;margin:0 0 8px}.contact-card p{color:var(--muted);font-size:14.5px}.contact-card a{border-bottom:1px solid var(--line)}
-footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);font-size:14px}
-.footer-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin:14px 0}.footer-brand{font-size:20px;color:var(--text);font-weight:700}
-@media(max-width:900px){.section{grid-template-columns:1fr}.hero-grid,.studio-grid{grid-template-columns:1fr}.hero-plate{justify-self:start}.features-grid{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:1fr}.topbar nav a{display:none}}
-@media(max-width:560px){.cta-row .btn{flex:1 1 auto}.hero h1{font-size:56px}}
-:root{--bg:#f6f5f0;--bg-elev:#fbfaf6;--surface:#efede6;--text:#1c1c1b;--muted:#5f5d57;--faint:#8b8880;--subtle:#8b8880;--line:rgba(28,28,27,0.11);--line-strong:rgba(28,28,27,0.24);--accent:#b84a27;--accent-soft:rgba(184,74,39,0.08);--glass-bg:rgba(246,245,240,0.72);--glass-border:rgba(255,255,255,0.65);--glass-shadow:0 10px 36px rgba(20,19,16,0.08),inset 0 1px 0 rgba(255,255,255,0.75);--active-pill:rgba(28,28,27,0.075);--serif-zh:"Noto Serif TC","Songti TC","PMingLiU",serif;--serif-en:"Cormorant Garamond","Baskerville",Georgia,serif;--sans:"Inter","PingFang TC","Noto Sans TC",-apple-system,BlinkMacSystemFont,sans-serif;}@media(prefers-color-scheme:dark){:root{--bg:#111110;--bg-elev:#171715;--surface:#1e1e1b;--text:#eceae3;--muted:#a3a097;--faint:#6f6c64;--subtle:#6f6c64;--line:rgba(236,234,227,0.11);--line-strong:rgba(236,234,227,0.24);--accent:#d4724e;--accent-soft:rgba(212,114,78,0.14);--glass-bg:rgba(22,22,20,0.66);--glass-border:rgba(255,255,255,0.11);--glass-shadow:0 14px 40px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.1);--active-pill:rgba(236,234,227,0.1);}}.scroll-progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:200;}.topbar{position:sticky;top:14px;left:auto;right:auto;z-index:100;max-width:min(1280px,calc(100% - 32px));margin:14px auto 0;padding:10px 22px;border-radius:999px;background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);}.topbar-inner{padding:0;}.lang-toggle button.active{background:var(--active-pill);border-radius:999px;padding:4px 10px;}.hero{padding:clamp(72px,9vw,116px) 0 clamp(64px,9vw,100px);}.section-title{font-family:var(--serif-zh),var(--serif-en);font-style:italic;font-weight:600;font-size:clamp(26px,3vw,34px);letter-spacing:-0.01em;}.features-grid{counter-reset:feat;}.feature-row{counter-increment:feat;position:relative;}.feature-row::before{content:counter(feat,decimal-leading-zero);display:block;font-family:var(--serif-en);font-style:italic;font-size:20px;color:var(--accent);letter-spacing:0.06em;margin-bottom:8px;}.download-card,.developer-card,.studio-grid>*,.contact-grid>*,.faq-list details{background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-radius:20px;}.contact-grid>*{padding:22px;}.faq-list details{padding:0 20px;margin-bottom:12px;border-top:1px solid var(--glass-border);}.faq-list details:last-child{border-bottom:1px solid var(--glass-border);}.hero-plate,.shot img,.shots img{background:var(--bg-elev);border-color:var(--line-strong);}.hero-plate img,.shot img,.shots img{width:100%;height:auto;display:block;}.ticket{background:var(--surface);border-color:var(--line-strong);}.btn,.studio-btn{border-color:var(--line-strong);color:var(--text);}.btn-primary,.studio-btn.solid{background:var(--text);color:var(--bg);border-color:var(--text);}.btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff;}@media(max-width:900px){.topbar{max-width:calc(100% - 20px);padding:8px 16px;}.section{grid-template-columns:1fr}.hero-grid,.studio-grid{grid-template-columns:1fr}.hero-plate{justify-self:start}.features-grid{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:1fr}.topbar nav a{display:none}}@media(max-width:560px){.cta-row .btn{flex:1 1 auto}.hero h1{font-size:56px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小明記帳 — 安靜、精確的日常記帳工具</title>
+  <meta name="description" content="小明記帳（Xiaoming Ledger）是一款離線本機優先、無廣告、無追蹤的 Android 編輯式個人財務工具。支援雙首頁排版、多帳本、多幣別、台灣電子發票自動對獎與端對端加密雲端備份。" />
+  <link rel="canonical" href="https://corner-ming.github.io/xiaoming-ledger-releases/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F2'/%3E%3Crect x='13' y='16' width='32' height='30' rx='6' fill='none' stroke='%233A3936' stroke-width='3.8'/%3E%3Crect x='20' y='12' width='4.2' height='8' rx='2.1' fill='%233A3936'/%3E%3Crect x='28.5' y='12' width='4.2' height='8' rx='2.1' fill='%233A3936'/%3E%3Crect x='37' y='12' width='4.2' height='8' rx='2.1' fill='%233A3936'/%3E%3Cline x1='20' y1='26' x2='34' y2='26' stroke='%23C7C4BC' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='20' y1='32' x2='31' y2='32' stroke='%23C7C4BC' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='40' r='13' fill='%23FAF8F2'/%3E%3Ccircle cx='42' cy='40' r='11.2' fill='%23F5A623'/%3E%3Ctext x='42' y='44.5' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,sans-serif' font-weight='700' font-size='14'%3E$%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="小明記帳 — 安靜、精確的日常記帳工具" />
+  <meta property="og:description" content="離線本機優先、無廣告、無追蹤的 Android 個人財務管理工具。整合多帳本、多幣別、電子發票自動對獎與加密備份。" />
+  <meta property="og:url" content="https://corner-ming.github.io/xiaoming-ledger-releases/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Xiaoming Ledger — Quiet, Precise Daily Finance" />
+  <meta name="twitter:description" content="Local-first, ad-free Android expense tracker with multi-currency accounts, e-invoice OCR, and E2EE backup." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "小明記帳",
+    "alternateName": "Xiaoming Ledger",
+    "operatingSystem": "Android",
+    "applicationCategory": "FinanceApplication",
+    "softwareVersion": "8.0.4",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "url": "https://corner-ming.github.io/xiaoming-ledger-releases/",
+    "author": { "@type": "Person", "name": "玉米先生", "alternateName": "Mr.corn", "url": "https://corner-ming.github.io/" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #F7F7F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F0EFEB;
+      --text: #1B1C1A;
+      --text-secondary: #62635C;
+      --text-tertiary: #8A8B84;
+      --line: #D9D8D3;
+      --line-soft: #E7E6E1;
+      --accent: #967346;
+      --accent-hover: #826239;
+      --sage: #5D7A68;
+      --nav-bg: rgba(247, 247, 245, 0.84);
+      --frame-border: #D9D8D3;
+      --shadow-phone: 0 24px 60px rgba(27, 28, 26, 0.12), 0 4px 12px rgba(27, 28, 26, 0.05);
+      --sans: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Lora", "Noto Sans TC", Georgia, serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #090A0C;
+      --surface: #121418;
+      --surface-soft: #191C22;
+      --text: #F5F6F7;
+      --text-secondary: #989DA8;
+      --text-tertiary: #666C78;
+      --line: rgba(255, 255, 255, 0.14);
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --accent: #C29B6B;
+      --accent-hover: #D2AE80;
+      --sage: #7DA08A;
+      --nav-bg: rgba(9, 10, 12, 0.82);
+      --frame-border: rgba(255, 255, 255, 0.14);
+      --shadow-phone: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Sticky Editorial Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-btn {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .ctrl-btn:hover {
+      color: var(--text);
+      border-color: var(--text-tertiary);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 56px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 18px;
+    }
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 4.6vw, 52px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+    }
+    .hero-desc {
+      margin: 0 0 28px;
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.75;
+    }
+
+    /* Two-Step Google Play Closed-Testing Gate */
+    .testing-gate {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      max-width: 520px;
+    }
+    .gate-head {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .gate-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--accent);
+      border: 1px solid var(--line-soft);
+    }
+    .gate-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gate-step {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--serif);
+      margin-top: 2px;
+    }
+    .step-num.primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .step-num.secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .step-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .step-btn.primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .step-btn.primary:hover { background: var(--accent-hover); }
+    .step-btn.secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .step-btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .step-note {
+      display: block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+    }
+
+    .secondary-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .secondary-links a {
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--line);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .secondary-links a:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    /* Interactive Device Showcase */
+    .showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .phone-frame {
+      width: 286px;
+      aspect-ratio: 1080 / 2340;
+      border-radius: 34px;
+      padding: 8px;
+      background: var(--surface);
+      border: 1px solid var(--frame-border);
+      box-shadow: var(--shadow-phone);
+      overflow: hidden;
+    }
+    .phone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 26px;
+      display: block;
+      transition: opacity 0.2s ease;
+    }
+    .screen-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .screen-tab {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .screen-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Editorial Sections */
+    .section {
+      padding: 56px 0;
+      border-top: 1px solid var(--line-soft);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .section-eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+    .section-title {
+      margin: 4px 0 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 32px;
+    }
+    .pillar {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .pillar-num {
+      font-family: var(--serif);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .pillar h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pillar p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Download Comparison Grid */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .dl-card h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .dl-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .dl-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line-soft);
+      padding: 28px 0 40px;
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 36px 0 48px;
+      }
+      .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .download-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .pillars { grid-template-columns: 1fr; }
+      .container, .topbar-inner { padding: 0 18px; }
+    }
+  </style>
 </head>
-<body><style>:root{--bg:#f6f5f0;--bg-elev:#fbfaf6;--surface:#efede6;--text:#1c1c1b;--muted:#5f5d57;--subtle:#8b8880;--line:rgba(28,28,27,0.11);--line-strong:rgba(28,28,27,0.22);--accent:#b84a27;--glass-bg:rgba(246,245,240,0.72);--glass-border:rgba(255,255,255,0.65);--glass-shadow:0 10px 36px rgba(20,19,16,0.08),inset 0 1px 0 rgba(255,255,255,0.75);--modal-backdrop:rgba(246,245,240,0.84);--active-pill:rgba(28,28,27,0.075);--serif-zh:"Noto Serif TC","Songti TC","PMingLiU",serif;--serif-en:"Cormorant Garamond","Baskerville",Georgia,serif;--sans:"Inter","PingFang TC","Noto Sans TC",-apple-system,BlinkMacSystemFont,sans-serif}@media(prefers-color-scheme:dark){:root{--bg:#111110;--bg-elev:#171715;--surface:#1e1e1b;--text:#eceae3;--muted:#a3a097;--subtle:#6f6c64;--line:rgba(236,234,227,0.11);--line-strong:rgba(236,234,227,0.24);--accent:#d4724e;--glass-bg:rgba(22,22,20,0.66);--glass-border:rgba(255,255,255,0.11);--glass-shadow:0 14px 40px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.1);--modal-backdrop:rgba(15,15,14,0.82);--active-pill:rgba(236,234,227,0.1)}}body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.72;overflow-x:hidden}.scroll-progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60}.topbar{position:fixed;top:16px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px;background:transparent;border:0;backdrop-filter:none;pointer-events:none}.topbar-inner{pointer-events:auto;width:100%;max-width:min(1320px,92vw);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;border-radius:999px;background:var(--glass-bg);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);transition:box-shadow .25s ease}.topbar.scrolled .topbar-inner{box-shadow:0 14px 44px rgba(0,0,0,0.16),inset 0 1px 0 rgba(255,255,255,0.55)}.topbar .back-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--serif-zh);font-weight:700;font-size:14.5px;white-space:nowrap;border:0;padding:0}.nav-logo{width:24px;height:24px;border-radius:6px;display:block;flex:0 0 24px}.topbar nav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}.topbar nav::-webkit-scrollbar{display:none}.topbar nav a{font-size:13px;color:var(--muted);padding:5px 11px;border-radius:999px;white-space:nowrap;border:0;transition:background .18s,color .18s}.topbar nav a:hover{color:var(--text)}.topbar nav a.active{background:var(--active-pill);color:var(--text);font-weight:600}.lang-toggle{display:inline-flex;align-items:center;gap:2px;margin-left:6px;padding:2px 4px;border-radius:999px;border:1px solid var(--line);font-size:12px}.lang-toggle button{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:3px 7px;border-radius:999px;font-size:12px}.lang-toggle button.active{background:var(--active-pill);color:var(--text);font-weight:600}.hero{padding:118px 0 64px;border-bottom:1px solid var(--line)}.hero-brand-row{display:flex;align-items:center;gap:16px;margin-bottom:18px}.hero-logo{width:60px;height:60px;border-radius:14px;display:block;flex:0 0 60px;box-shadow:0 8px 24px rgba(0,0,0,0.16);transition:transform .28s ease}.hero-logo:hover{transform:scale(1.05) rotate(-1.5deg)}.hero h1{margin:0;font-family:var(--serif-zh);font-size:clamp(32px,5.2vw,56px);line-height:1.24;letter-spacing:0.03em;font-weight:700}.hero-slogan{font-size:clamp(17px,2vw,20px);font-weight:500;color:var(--text);margin:0 0 14px;max-width:560px}.hero-desc{font-size:15px;line-height:1.75;color:var(--muted);margin:0 0 28px;max-width:560px}.cta-row{display:flex;flex-wrap:wrap;gap:22px;align-items:center}.btn,.hero-links a{min-height:auto;padding:0 0 3px;border:0;border-bottom:1px solid var(--text);border-radius:0;background:transparent;color:var(--text);font-size:14.5px;font-weight:600;transition:color .2s,border-color .2s,transform .15s}.btn:hover,.hero-links a:hover{background:transparent;color:var(--accent);border-bottom-color:var(--accent)}.btn:active,.hero-links a:active{transform:scale(0.97)}.btn-secondary,.hero-links a{color:var(--muted);border-bottom-color:var(--line-strong);font-weight:500}.btn-primary{background:transparent;color:var(--text);border-bottom-color:var(--text)}.btn-primary:hover{background:transparent;color:var(--accent);border-bottom-color:var(--accent)}.hero-plate{border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden;justify-self:end;width:min(100%,340px);cursor:zoom-in;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease;will-change:transform}.hero-plate:hover{box-shadow:0 18px 40px rgba(0,0,0,0.12)}.hero-plate:active{transform:scale(0.98)}.section{padding:clamp(52px,6vw,76px) 0;border-top:0;border-bottom:1px solid var(--line)}.section-title{font-family:var(--serif-zh);font-size:clamp(24px,3vw,32px);line-height:1.3;letter-spacing:.02em;font-weight:700}.download-card,.developer-card,.contact-card,.feature-row{border:1px solid var(--line);border-radius:6px;background:var(--bg-elev);padding:clamp(20px,3vw,30px)}.features-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.feature-row strong{font-family:var(--serif-zh);font-size:19px}.checksum code{background:var(--surface);padding:10px 12px;border-radius:6px;display:block;word-break:break-all;margin-top:8px}.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}.shot img{border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:zoom-in;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease;will-change:transform}.shot img:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 32px rgba(0,0,0,0.12)}.shot img:active{transform:scale(0.97)}.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}.reveal.in{opacity:1;transform:none}.lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:var(--modal-backdrop);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);padding:20px;opacity:0;pointer-events:none;transition:opacity .24s ease}.lightbox.open{opacity:1;pointer-events:auto}.lightbox-inner{max-width:min(440px,88vw);max-height:88vh;display:flex;flex-direction:column;align-items:center;gap:12px}.lightbox-img{max-width:100%;max-height:76vh;border-radius:8px;border:1px solid var(--line-strong);box-shadow:0 24px 60px rgba(0,0,0,0.28);background:var(--surface)}.lightbox-cap{font-size:14px;color:var(--text);font-weight:600;text-align:center}.lightbox-btn,.lightbox-close{position:fixed;width:42px;height:42px;border-radius:999px;border:1px solid var(--line-strong);background:var(--glass-bg);color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(14px)}.lightbox-btn:hover,.lightbox-close:hover{color:var(--accent);background:var(--active-pill)}.lightbox-prev{left:18px;top:50%;transform:translateY(-50%)}.lightbox-next{right:18px;top:50%;transform:translateY(-50%)}.lightbox-close{top:18px;right:18px}.lab-card{border:1px solid var(--line);border-radius:6px;background:var(--bg-elev);padding:clamp(22px,3vw,32px);max-width:860px}.lab-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.role-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:6px;background:var(--surface);border:1px solid var(--line)}.role-tab{border:0;background:transparent;color:var(--muted);font-family:var(--sans);font-size:13px;font-weight:500;padding:7px 14px;border-radius:4px;cursor:pointer}.role-tab.active{background:var(--bg-elev);color:var(--text);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,0.08)}.alloc-bar{display:flex;height:14px;width:100%;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px;background:var(--surface)}.seg-needs{background:#1c1c1b;transition:width .25s ease}@media(prefers-color-scheme:dark){.seg-needs{background:#eceae3}}.seg-wants{background:var(--accent);transition:width .25s ease}.seg-savings{background:#2f7d4d;transition:width .25s ease}.slider-list{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}.slider-row{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center}.slider-label{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}.dot-swatch{width:10px;height:10px;border-radius:2px;display:inline-block}.slider-ctrl{display:flex;align-items:center;gap:8px}.slider-ctrl input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer}.step-btn{width:28px;height:28px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--text);font-size:15px;font-weight:600;cursor:pointer}.step-btn:hover{border-color:var(--accent);color:var(--accent)}.slider-val{font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--muted);min-width:118px;text-align:right;white-space:nowrap}.slider-val strong{color:var(--text)}.event-box{border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);padding:20px 22px;margin:18px 0}.event-meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:10px}.event-title{font-family:var(--serif-zh);font-size:20px;font-weight:700;margin:0 0 8px}.event-desc{font-size:14.5px;color:var(--muted);margin:0 0 16px}.event-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice-btn{border:1px solid var(--line-strong);border-radius:6px;background:var(--bg-elev);color:var(--text);padding:14px 16px;text-align:left;font-family:var(--sans);font-size:13.5px;cursor:pointer;transition:border-color .18s,transform .14s}.choice-btn:hover{border-color:var(--accent);transform:translateY(-2px)}.choice-btn strong{display:block;margin-bottom:4px;font-size:14px}.choice-btn span{color:var(--muted);font-size:12.5px}.balance-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}.bal-pill{border:1px solid var(--line);border-radius:6px;background:var(--bg-elev);padding:10px 14px}.bal-pill small{display:block;font-size:12px;color:var(--muted)}.bal-pill strong{font-size:18px;font-variant-numeric:tabular-nums}.grade-badge{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:6px;background:var(--accent);color:#fff;font-family:var(--serif-en);font-size:32px;font-weight:700;margin-right:16px}.summary-head{display:flex;align-items:center;margin-bottom:14px}.hidden{display:none!important}@media(max-width:900px){.hero{padding:104px 0 48px}.hero-plate{justify-self:center;width:min(100%,300px)}.hero-logo{width:52px;height:52px;flex-basis:52px}.features-grid{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.slider-row{grid-template-columns:1fr;gap:6px}.slider-val{text-align:left}.event-choices{grid-template-columns:1fr}.balance-strip{grid-template-columns:1fr}}</style>
-  
-<div class="scroll-progress" id="scrollProgress"></div>
-  <header class="topbar"><div class="topbar-inner">
-<a class="back-link" href="https://corner-ming.github.io/" data-zh="← 玉米先生" data-en="← Mr.corn">← 玉米先生</a>
-<nav><a href="#features" data-zh="核心特色" data-en="Features">核心特色</a><a href="#lab" data-zh="互動體驗" data-en="Interactive">互動體驗</a><a href="#screenshots" data-zh="截圖" data-en="Screenshots">截圖</a><a href="#faq">FAQ</a><a href="privacy.html" data-zh="隱私權" data-en="Privacy">隱私權</a><a href="terms.html" data-zh="條款" data-en="Terms">條款</a><span class="lang-toggle"><button type="button" id="btnZh" class="active">繁中</button><span>/</span><button type="button" id="btnEn">EN</button></span></nav>
-</div></header>
-<main>
-<section class="hero"><div class="container"><div class="hero-grid"><div>
-<div class="hero-brand-row"><svg class="hero-logo" viewBox="0 0 64 64" role="img" aria-label="小明記帳 Logo"><defs><linearGradient id="xmHero" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22211e"/><stop offset="100%" stop-color="#35312c"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#xmHero)"/><rect x="13" y="21" width="38" height="25" rx="5" fill="#181715" stroke="#f6f5f0" stroke-opacity="0.18"/><rect x="18" y="15" width="24" height="12" rx="3" fill="#c2522b" opacity="0.95"/><rect x="37" y="29" width="16" height="10" rx="5" fill="#2c2925"/><circle cx="42" cy="34" r="2.6" fill="#d97b59"/></svg>
-<h1 data-zh="小明記帳" data-en="Xiaoming Ledger">小明記帳</h1></div>
-<p class="hero-slogan" data-zh="無廣告、無高昂訂閱，陪你把每一筆記清楚的極簡記帳工具" data-en="No ads, no expensive subscriptions — a minimal ledger that helps you record every entry clearly.">無廣告、無高昂訂閱，陪你把每一筆記清楚的極簡記帳工具</p>
-<p class="hero-desc" data-zh="結合直覺手勢、Liquid Glass 浮動玻璃質感與端到端加密雲端備份，專為日常記帳、多幣別理財與重視隱私的你設計。" data-en="Built with intuitive gestures, a Liquid Glass floating interface, and end-to-end encrypted cloud backup — designed for everyday bookkeeping, multi-currency finance, and people who value privacy.">結合直覺手勢、Liquid Glass 浮動玻璃質感與端到端加密雲端備份，專為日常記帳、多幣別理財與重視隱私的你設計。</p>
-<div class="cta-row"><a class="btn btn-primary" href="#download" data-zh="立即下載" data-en="Download now">立即下載</a><a class="btn btn-secondary" href="#features" data-zh="查看核心特色" data-en="View core features">查看核心特色</a></div>
-<div class="hero-links"><a href="https://github.com/corner-ming/xiaoming-ledger-releases/releases" data-zh="版本紀錄" data-en="Release notes">版本紀錄</a><a href="privacy.html" data-zh="隱私權政策" data-en="Privacy Policy">隱私權政策</a><a href="terms.html" data-zh="服務條款" data-en="Terms of Service">服務條款</a></div>
-</div><div class="hero-plate"><img src="images/home.jpg" alt="小明記帳首頁總覽截圖" data-alt-zh="小明記帳首頁總覽截圖" data-alt-en="Xiaoming Ledger home overview screenshot" /></div>
-</div></div></section>
-<section><div class="container"><div class="section" id="download"><h2 class="section-title" data-zh="下載" data-en="Download">下載</h2><div class="download-card">
-<p class="download-info" id="downloadInfo">最新版 v7.8.0｜2026-12-23 發布｜APK 29.5 MB｜Android 12 以上</p>
-<div class="cta-row"><a class="btn btn-primary" id="ctaDownload" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/download/v7.8.0/ledger-v7.8.0.apk" data-zh="直接下載 APK" data-en="Download APK">直接下載 APK</a><a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.xiaoming.ledger" data-zh="Google Play（封閉測試）" data-en="Google Play (closed testing)">Google Play（封閉測試）</a></div>
-<p class="download-note" data-zh="Google Play 目前為封閉測試，未加入測試名單者可能無法安裝；想立即使用可直接下載 APK。" data-en="Google Play is currently in closed testing and may not be installable unless you are on the tester list. Download the APK to use it right away.">Google Play 目前為封閉測試，未加入測試名單者可能無法安裝；想立即使用可直接下載 APK。</p>
-<details class="checksum"><summary data-zh="校驗資訊（SHA-256）" data-en="Checksum (SHA-256)">校驗資訊（SHA-256）</summary><code id="sha256">527189c5798105037246b18aa72d655db6a400ae20d5289ad8563773b3d1ade1</code></details>
-</div></div></div></section>
-<section><div class="container"><div class="section" id="developer"><h2 class="section-title" data-zh="開發者的話" data-en="開發者的話">開發者的話</h2><div class="developer-card">
-<p data-zh="大家好，我是小明。非常感謝大家願意支持「小明記帳」。" data-en="Hello everyone, I am Xiaoming. Thank you so much for supporting Xiaoming Ledger.">大家好，我是小明。非常感謝大家願意支持「小明記帳」。</p>
-<p data-zh="2026 年尾，因為受夠了市面上記帳軟體的功能缺漏與高昂收費，我決定趁著 AI 這麼強大的時代，請 AI 一起寫出「小明記帳」。謝謝你們下載並陪著它走到這裡——這只是起點，願未來的每一筆紀錄，都能陪我們走向更踏實、更有餘裕的日子。" data-en="At the end of 2026, tired of the missing features and high prices of bookkeeping apps on the market, I decided to take advantage of this powerful AI era and ask AI to help build Xiaoming Ledger. Thank you for downloading it and walking with it to this point — this is only the beginning. May every record ahead lead us toward steadier, more spacious days.">2026 年尾，因為受夠了市面上記帳軟體的功能缺漏與高昂收費，我決定趁著 AI 這麼強大的時代，請 AI 一起寫出「小明記帳」。謝謝你們下載並陪著它走到這裡——這只是起點，願未來的每一筆紀錄，都能陪我們走向更踏實、更有餘裕的日子。</p>
-</div></div></div></section>
-<section><div class="container"><div class="section" id="features"><h2 class="section-title" data-zh="核心特色" data-en="核心特色">核心特色</h2><div>
-<p class="section-lede" data-zh="支援深色模式與純黑 OLED 模式，日常使用也舒適。" data-en="Dark mode and pure-black OLED mode are supported for comfortable everyday use.">支援深色模式與純黑 OLED 模式，日常使用也舒適。</p>
-<div class="features-grid">
-<div class="feature-row"><strong data-zh="極速記帳，單手也能順手記" data-en="Fast entry, easy with one hand">極速記帳，單手也能順手記</strong><ul><li data-zh="半高抽屜與自訂數字鍵盤：點擊底部「+」立即開啟，內建固定高度的算式預覽列與常用金額快選，不擋視線、輸入不跳動。" data-en="Half-height drawer and custom number pad: tap the bottom + to open instantly, with a fixed-height formula preview and common-amount shortcuts that never block your view or shift while typing.">半高抽屜與自訂數字鍵盤：點擊底部「+」立即開啟，內建固定高度的算式預覽列與常用金額快選，不擋視線、輸入不跳動。</li><li data-zh="長按「+」圓弧快捷選單：快速喚起「搜尋」、「語音記帳」與「掃描發票 QR Code」。" data-en="Long-press the + for an arc shortcut menu: quickly open Search, Voice entry, and Scan invoice QR Code.">長按「+」圓弧快捷選單：快速喚起「搜尋」、「語音記帳」與「掃描發票 QR Code」。</li><li data-zh="完整模式／極簡傻瓜模式切換：共用底層帳本資料，新手可一鍵開啟極簡模式，進階玩家隨時切回完整記帳功能，資料完整保留。" data-en="Full mode / minimal mode switch: both share the same underlying ledger data. Beginners can enable minimal mode in one tap, and advanced users can switch back anytime with data fully preserved.">完整模式／極簡傻瓜模式切換：共用底層帳本資料，新手可一鍵開啟極簡模式，進階玩家隨時切回完整記帳功能，資料完整保留。</li></ul></div>
-<div class="feature-row"><strong data-zh="清楚的財務視野與 9 頁年度回顧" data-en="Clear financial view and a 9-page yearly review">清楚的財務視野與 9 頁年度回顧</strong><ul><li data-zh="首頁時間軸與直覺手勢：無框時間軸清爽閱讀；大金額區短按切換「總支出／淨結餘」、長按切換「隱私遮罩」；左滑刪除後立即提供底部「復原（Undo）」膠囊。" data-en="Home timeline and intuitive gestures: a frameless timeline for clean reading; tap the large amount to switch between Total spent / Net balance, long-press for Privacy mask; swipe to delete and an Undo capsule appears at the bottom.">首頁時間軸與直覺手勢：無框時間軸清爽閱讀；大金額區短按切換「總支出／淨結餘」、長按切換「隱私遮罩」；左滑刪除後立即提供底部「復原（Undo）」膠囊。</li><li data-zh="三大統計視角（總覽 / 趨勢 / 洞察）：依「現在能花（本月安全額度）→ 未來要花（下 30 天即將扣款）→ 過去花在哪（常去店家足跡）」排列，並支援一鍵「排除轉帳與代墊」。" data-en="Three statistics views (Overview / Trends / Insights), ordered from what you can spend now, to upcoming charges in the next 30 days, to where money went before — with one-tap Exclude transfers and advances.">三大統計視角（總覽 / 趨勢 / 洞察）：依「現在能花（本月安全額度）→ 未來要花（下 30 天即將扣款）→ 過去花在哪（常去店家足跡）」排列，並支援一鍵「排除轉帳與代墊」。</li><li data-zh="9 頁年度財務回顧：滑動 9 頁解鎖你的年度收支全景與代表物，支援 9:16 限時動態戰報分享，並預設繼承全站隱私遮罩狀態。" data-en="9-page yearly financial review: swipe through 9 pages to unlock your annual income and spending panorama, share a 9:16 story report, with privacy masking inherited by default.">9 頁年度財務回顧：滑動 9 頁解鎖你的年度收支全景與代表物，支援 9:16 限時動態戰報分享，並預設繼承全站隱私遮罩狀態。</li></ul></div>
-<div class="feature-row"><strong data-zh="帳戶管理、固定收支與多幣別" data-en="Accounts, recurring items, and multi-currency">帳戶管理、固定收支與多幣別</strong><ul><li data-zh="精簡快捷列：一眼掌握「固定收支」、「代墊報銷」與「存錢罐」狀態徽章。" data-en="Compact shortcut row: see Recurring, Advances and reimbursement, and Piggy bank status badges at a glance.">精簡快捷列：一眼掌握「固定收支」、「代墊報銷」與「存錢罐」狀態徽章。</li><li data-zh="餘額校正預覽：調整帳戶餘額前即時預覽差額紀錄，帳實變化一清二楚。" data-en="Balance adjustment preview: preview the difference record before adjusting an account balance, so every change is clear.">餘額校正預覽：調整帳戶餘額前即時預覽差額紀錄，帳實變化一清二楚。</li><li data-zh="多幣別與轉帳支援：外幣／工時即時換算、跨幣別轉帳，記帳不再卡在計算機。" data-en="Multi-currency and transfers: instant foreign-currency and work-hour conversion, plus cross-currency transfers, without getting stuck on a calculator.">多幣別與轉帳支援：外幣／工時即時換算、跨幣別轉帳，記帳不再卡在計算機。</li></ul></div>
-<div class="feature-row"><strong data-zh="隱私優先與安心的雙重加密備份" data-en="Privacy first, with reassuring encrypted backup">隱私優先與安心的雙重加密備份</strong><ul><li data-zh="本機資料庫加密：採用 AES-256-GCM 加密存放於本機裝置，並提供生物辨識（指紋／臉部）與亂序數字鍵盤安全鎖定。" data-en="Local database encryption: AES-256-GCM encryption on your device, with biometric unlock (fingerprint / face) and a shuffled number-pad lock.">本機資料庫加密：採用 AES-256-GCM 加密存放於本機裝置，並提供生物辨識（指紋／臉部）與亂序數字鍵盤安全鎖定。</li><li data-zh="Google Drive 加密雲端同步：可自由啟用雲端加密密碼保護，清楚顯示上次同步狀態與 .bak 雙份快照，絕不使用模糊符號。" data-en="Encrypted Google Drive sync: optionally enable cloud encryption password protection, with clear last-sync status and dual .bak snapshots — never vague symbols.">Google Drive 加密雲端同步：可自由啟用雲端加密密碼保護，清楚顯示上次同步狀態與 .bak 雙份快照，絕不使用模糊符號。</li><li data-zh="自由匯出與離線逃生口：支援匯出 CSV、Excel（.xls）與完整 JSON 備份；支援 CSV 匯入自動去重、匯入前摘要預覽，以及「用 AI 轉檔舊資料」教學。" data-en="Free export and an offline escape hatch: export CSV, Excel (.xls), and full JSON backups; CSV import with automatic deduplication, a pre-import summary preview, and a guide to converting old data with AI.">自由匯出與離線逃生口：支援匯出 CSV、Excel（.xls）與完整 JSON 備份；支援 CSV 匯入自動去重、匯入前摘要預覽，以及「用 AI 轉檔舊資料」教學。</li></ul></div>
-</div></div></div></div></section>
-<section><div class="container"><div class="section" id="screenshots"><h2 class="section-title" data-zh="真實截圖" data-en="真實截圖">真實截圖</h2><div>
-<div class="shots">
-<figure class="shot"><img src="images/home.jpg" alt="小明記帳首頁總覽截圖" data-alt-zh="小明記帳首頁總覽截圖" data-alt-en="Xiaoming Ledger home overview screenshot" loading="lazy" /><figcaption data-zh="首頁總覽" data-en="Home overview">首頁總覽</figcaption></figure>
-<figure class="shot"><img src="images/accounts.jpg" alt="小明記帳帳戶管理截圖" data-alt-zh="小明記帳帳戶管理截圖" data-alt-en="Xiaoming Ledger accounts screenshot" loading="lazy" /><figcaption data-zh="帳戶管理" data-en="Accounts">帳戶管理</figcaption></figure>
-<figure class="shot"><img src="images/stats.jpg" alt="小明記帳統計分析截圖" data-alt-zh="小明記帳統計分析截圖" data-alt-en="Xiaoming Ledger statistics screenshot" loading="lazy" /><figcaption data-zh="統計分析" data-en="Statistics">統計分析</figcaption></figure>
-  <figure class="shot"><img src="images/settings.jpg" alt="小明記帳個人化設定截圖" data-alt-zh="小明記帳個人化設定截圖" data-alt-en="Xiaoming Ledger settings screenshot" loading="lazy" /><figcaption data-zh="個人化設定" data-en="Personal settings">個人化設定</figcaption></figure>
-</div>
-<details class="palette-details"><summary data-zh="視覺色票" data-en="Color palette">視覺色票</summary><div class="swatches"><button type="button" class="swatch" style="background:#181715" onclick="copyHex('#181715')" title="#181715"></button><button type="button" class="swatch" style="background:#35312C" onclick="copyHex('#35312C')" title="#35312C"></button><button type="button" class="swatch" style="background:#C2522B" onclick="copyHex('#C2522B')" title="#C2522B"></button><button type="button" class="swatch" style="background:#D97B59" onclick="copyHex('#D97B59')" title="#D97B59"></button><button type="button" class="swatch" style="background:#F6F5F0" onclick="copyHex('#F6F5F0')" title="#F6F5F0"></button></div><div class="swatch-note" id="swatchNote">點擊色塊可複製 HEX 色碼</div></details>
-</div></div></div></section>
-<section><div class="container"><div class="section" id="lab"><h2 class="section-title" data-zh="本月預算天平（50 / 30 / 20）" data-en="Monthly Budget Balance (50 / 30 / 20)">本月預算天平（50 / 30 / 20）</h2><p class="section-lede" data-zh="選擇你的角色預算，自由調整必要支出、彈性享受與儲蓄投資比例，迎接 5 則隨機生活事件挑戰！" data-en="Pick a monthly budget profile, balance Needs / Wants / Savings to 100%, and handle 5 random life events.">選擇你的角色預算，自由調整必要支出、彈性享受與儲蓄投資比例，迎接 5 則隨機生活事件挑戰！</p><div class="lab-card" id="budgetGame"><div class="lab-top"><div class="role-tabs" role="tablist"><button type="button" class="role-tab active" id="roleStudent" data-role="student" data-zh="大學生 NT$15,000" data-en="Student NT$15,000">大學生 NT$15,000</button><button type="button" class="role-tab" id="roleWorker" data-role="worker" data-zh="上班族 NT$30,000" data-en="Worker NT$30,000">上班族 NT$30,000</button></div><div class="slider-val" id="totalBudgetLabel">總預算：<strong>NT$15,000</strong>（100%）</div></div><div id="labSetup"><div class="alloc-bar" aria-label="Budget allocation bar"><div class="seg-needs" id="segNeeds" style="width:50%"></div><div class="seg-wants" id="segWants" style="width:30%"></div><div class="seg-savings" id="segSavings" style="width:20%"></div></div><div class="slider-list"><div class="slider-row"><span class="slider-label"><i class="dot-swatch seg-needs"></i><span data-zh="必要支出 Needs" data-en="Needs">必要支出 Needs</span></span><div class="slider-ctrl"><button type="button" class="step-btn" data-k="needs" data-d="-5">−</button><input type="range" id="rngNeeds" min="10" max="80" step="5" value="50" /><button type="button" class="step-btn" data-k="needs" data-d="5">+</button></div><div class="slider-val" id="valNeeds">50% · <strong>$7,500</strong></div></div><div class="slider-row"><span class="slider-label"><i class="dot-swatch seg-wants"></i><span data-zh="彈性享受 Wants" data-en="Wants">彈性享受 Wants</span></span><div class="slider-ctrl"><button type="button" class="step-btn" data-k="wants" data-d="-5">−</button><input type="range" id="rngWants" min="5" max="70" step="5" value="30" /><button type="button" class="step-btn" data-k="wants" data-d="5">+</button></div><div class="slider-val" id="valWants">30% · <strong>$4,500</strong></div></div><div class="slider-row"><span class="slider-label"><i class="dot-swatch seg-savings"></i><span data-zh="儲蓄投資 Savings" data-en="Savings">儲蓄投資 Savings</span></span><div class="slider-ctrl"><button type="button" class="step-btn" data-k="savings" data-d="-5">−</button><input type="range" id="rngSavings" min="5" max="70" step="5" value="20" /><button type="button" class="step-btn" data-k="savings" data-d="5">+</button></div><div class="slider-val" id="valSavings">20% · <strong>$3,000</strong></div></div></div><div class="cta-row"><button type="button" class="btn" id="btnStartMonth" data-zh="開始本月結算 →" data-en="Start Month →">開始本月結算 →</button><button type="button" class="btn btn-secondary" id="btnResetRatio" data-zh="重設 50/30/20" data-en="Reset 50/30/20">重設 50/30/20</button></div></div><div id="labEvents" class="hidden"><div class="balance-strip"><div class="bal-pill"><small data-zh="剩餘結餘" data-en="Remaining">剩餘結餘</small><strong id="balRemain">$15,000</strong></div><div class="bal-pill"><small data-zh="目前儲蓄額" data-en="Savings">目前儲蓄額</small><strong id="balSavings">$3,000</strong></div><div class="bal-pill"><small data-zh="即時儲蓄率" data-en="Savings Rate">即時儲蓄率</small><strong id="balRate">20%</strong></div></div><div class="event-box"><div class="event-meta"><span id="evStep">事件 1 / 5</span><span id="evTag">Life Event</span></div><h3 class="event-title" id="evTitle">—</h3><p class="event-desc" id="evDesc">—</p><div class="event-choices" id="evChoices"></div></div></div><div id="labResult" class="hidden"><div class="event-box"><div class="summary-head"><div class="grade-badge" id="resGrade">A</div><div><h3 class="event-title" id="resTitle" data-zh="本月財務健檢完成" data-en="Monthly Checkup Complete">本月財務健檢完成</h3><div class="slider-val" style="text-align:left" id="resRate">最終儲蓄率：20%</div></div></div><p class="event-desc" id="resNote">—</p><button type="button" class="btn" id="btnPlayAgain" data-zh="重新開始 →" data-en="Play Again →">重新開始 →</button></div></div></div></div></div></section>
-  <section><div class="container"><div class="section" id="faq"><h2 class="section-title">FAQ</h2><div class="faq-list">
-<details class="faq-item"><summary data-zh="小明記帳需要付費或訂閱嗎？" data-en="Does Xiaoming Ledger require payment or a subscription?">小明記帳需要付費或訂閱嗎？</summary><p data-zh="不需要高昂訂閱，核心記帳、統計、多幣別與備份功能都能免費安心使用。" data-en="No expensive subscription is needed. Core bookkeeping, statistics, multi-currency, and backup features are all free to use with peace of mind.">不需要高昂訂閱，核心記帳、統計、多幣別與備份功能都能免費安心使用。</p></details>
-<details class="faq-item"><summary data-zh="我的財務資料會不會外洩？" data-en="Could my financial data leak?">我的財務資料會不會外洩？</summary><p data-zh="所有資料優先存於你的本機裝置（支援 AES-256-GCM 本機加密），雲端備份則直接同步至你自己的 Google Drive，亦可額外設定雲端加密密碼。" data-en="All data is stored first on your own device (with AES-256-GCM local encryption). Cloud backup syncs directly to your own Google Drive, and you can also set a cloud encryption password.">所有資料優先存於你的本機裝置（支援 AES-256-GCM 本機加密），雲端備份則直接同步至你自己的 Google Drive，亦可額外設定雲端加密密碼。</p></details>
-<details class="faq-item"><summary data-zh="如果原本使用其他記帳 App，可以把舊資料搬過來嗎？" data-en="Can I move old data from another bookkeeping app?">如果原本使用其他記帳 App，可以把舊資料搬過來嗎？</summary><p data-zh="可以。支援 CSV 匯入（自動去重並於寫入前提供預覽摘要），也內建「用 AI 轉檔舊資料」引導，協助把各種表格整理成可匯入格式。" data-en="Yes. CSV import is supported (with automatic deduplication and a preview summary before writing), and a built-in guide helps you convert old data with AI into an importable format.">可以。支援 CSV 匯入（自動去重並於寫入前提供預覽摘要），也內建「用 AI 轉檔舊資料」引導，協助把各種表格整理成可匯入格式。</p></details>
-<details class="faq-item"><summary data-zh="切換「極簡模式」與「完整模式」資料會不見嗎？" data-en="Will data disappear when switching between minimal and full mode?">切換「極簡模式」與「完整模式」資料會不見嗎？</summary><p data-zh="不會，兩種模式共用同一份底層帳本資料，隨時都能無痛切換。" data-en="No. Both modes share the same underlying ledger data, so you can switch anytime without friction.">不會，兩種模式共用同一份底層帳本資料，隨時都能無痛切換。</p></details>
-<details class="faq-item"><summary data-zh="需要註冊嗎？" data-en="Do I need to register?">需要註冊嗎？</summary><p data-zh="不需要。資料預設保存在裝置本機，Google Drive 備份為選用功能。" data-en="No. Data is stored on your device by default, and Google Drive backup is optional.">不需要。資料預設保存在裝置本機，Google Drive 備份為選用功能。</p></details>
-<details class="faq-item"><summary data-zh="沒有網路可以用嗎？" data-en="Can I use it without internet?">沒有網路可以用嗎？</summary><p data-zh="日常記帳與查看本機資料可離線使用；下載更新、雲端備份與需要連線的功能除外。" data-en="Everyday bookkeeping and viewing local data work offline, except for downloading updates, cloud backup, and features that need a connection.">日常記帳與查看本機資料可離線使用；下載更新、雲端備份與需要連線的功能除外。</p></details>
-<details class="faq-item"><summary data-zh="APK 和 Google Play 版有什麼差別？" data-en="What is the difference between the APK and Google Play versions?">APK 和 Google Play 版有什麼差別？</summary><p data-zh="Play 版目前為封閉測試，需要加入測試名單；APK 可直接安裝，更新時需自行下載新版。" data-en="The Play version is currently in closed testing and requires joining the tester list. The APK can be installed directly, and updates are downloaded manually.">Play 版目前為封閉測試，需要加入測試名單；APK 可直接安裝，更新時需自行下載新版。</p></details>
-<details class="faq-item"><summary data-zh="支援哪些 Android 版本？" data-en="Which Android versions are supported?">支援哪些 Android 版本？</summary><p data-zh="Android 12 以上。" data-en="Android 12 and above.">Android 12 以上。</p></details>
-</div></div></div></section>
-<section><div class="container"><div class="section" id="support"><h2 class="section-title" data-zh="支援與文件" data-en="支援與文件">支援與文件</h2><div class="contact-grid">
-<div class="contact-card"><h3 data-zh="聯絡信箱" data-en="Email">聯絡信箱</h3><p><a href="mailto:drcorncorp@gmail.com">drcorncorp@gmail.com</a></p></div>
-<div class="contact-card"><h3>GitHub Issues</h3><p><a href="https://github.com/corner-ming/xiaoming-ledger-releases/issues" data-zh="回報問題或建議" data-en="Report an issue or suggestion">回報問題或建議</a></p></div>
-<div class="contact-card"><h3 data-zh="文件" data-en="Documents">文件</h3><p><a href="privacy.html" data-zh="隱私權政策" data-en="Privacy Policy">隱私權政策</a> · <a href="terms.html" data-zh="使用條款" data-en="Terms of Service">使用條款</a></p></div>
-</div></div></div></section>
-</main>
-<footer><div class="container"><span class="footer-brand" data-zh="小明記帳" data-en="Xiaoming Ledger">小明記帳</span><nav class="footer-links"><a href="#features" data-zh="核心特色" data-en="Core features">核心特色</a><a href="#faq">FAQ</a><a href="privacy.html" data-zh="隱私權政策" data-en="Privacy Policy">隱私權政策</a><a href="terms.html" data-zh="使用條款" data-en="Terms of Service">使用條款</a><a href="#support" data-zh="聯絡與回饋" data-en="Contact and feedback">聯絡與回饋</a></nav><span>© 2026 </span><span data-zh="玉米先生" data-en="Mr.corn">玉米先生</span><span> · </span><span data-zh="小明記帳" data-en="Xiaoming Ledger">小明記帳</span><span> · com.xiaoming.ledger · v7.8.0 · </span><span data-zh="最後更新 2026-12-23" data-en="Last updated Dec 23, 2026">最後更新 2026-12-23</span></div></footer>
-<script>
-let currentLang='zh';let latestVersion='v7.8.0';let latestMeta={date:'2026-12-23',sizeMB:'29.5',sha:'527189c5798105037246b18aa72d655db6a400ae20d5289ad8563773b3d1ade1'};
-function updateDownloadLabel(){const info=document.getElementById('downloadInfo');if(info){info.textContent=currentLang==='zh'?('最新版 '+latestVersion+'｜'+latestMeta.date+' 發布｜APK '+latestMeta.sizeMB+' MB｜Android 12 以上'):('Latest '+latestVersion+' | Released '+new Date(latestMeta.date+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' | APK '+latestMeta.sizeMB+' MB | Android 12+');}const sha=document.getElementById('sha256');if(sha&&latestMeta.sha)sha.textContent=latestMeta.sha;const dl=document.getElementById('ctaDownload');if(dl)dl.textContent=currentLang==='zh'?'直接下載 APK':'Download APK';const hv=document.getElementById('heroVersion');if(hv)hv.textContent=latestVersion;}
-function copyHex(hex){if(navigator.clipboard)navigator.clipboard.writeText(hex);const n=document.getElementById('swatchNote');if(n)n.textContent=(currentLang==='zh'?'已複製 ':'Copied ')+hex;}
-function setLang(lang){currentLang=lang;document.documentElement.lang=lang==='zh'?'zh-Hant':'en';document.title=lang==='zh'?'小明記帳 — 離線本機優先的極簡記帳工具':'Xiaoming Ledger — Minimal Local-First Expense Tracker';document.querySelectorAll('[data-zh]').forEach(function(el){el.textContent=lang==='zh'?el.getAttribute('data-zh'):el.getAttribute('data-en');});document.querySelectorAll('[data-alt-zh]').forEach(function(el){el.alt=lang==='zh'?el.getAttribute('data-alt-zh'):el.getAttribute('data-alt-en');});document.getElementById('btnZh').classList.toggle('active',lang==='zh');document.getElementById('btnEn').classList.toggle('active',lang==='en');const n=document.getElementById('swatchNote');if(n)n.textContent=lang==='zh'?'點擊色塊可複製 HEX 色碼':'Click a swatch to copy its HEX code';updateDownloadLabel();renderTicket();renderTape();}
-document.getElementById('btnZh').addEventListener('click',function(){setLang('zh');});
-document.getElementById('btnEn').addEventListener('click',function(){setLang('en');});function renderTicket(){if(window.renderBudgetLab)window.renderBudgetLab();}function renderTape(){}(function(){var bl=document.querySelector('.topbar .back-link');if(bl&&!bl.querySelector('.nav-logo')){var wrap=document.createElement('span');wrap.innerHTML='<svg class="nav-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="xmNav" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22211e"/><stop offset="100%" stop-color="#35312c"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#xmNav)"/><rect x="13" y="21" width="38" height="25" rx="5" fill="#181715" stroke="#f6f5f0" stroke-opacity="0.18"/><rect x="18" y="15" width="24" height="12" rx="3" fill="#c2522b" opacity="0.95"/><rect x="37" y="29" width="16" height="10" rx="5" fill="#2c2925"/><circle cx="42" cy="34" r="2.6" fill="#d97b59"/></svg>';bl.insertBefore(wrap.firstChild,bl.firstChild);}var secs=Array.from(document.querySelectorAll('.section'));secs.forEach(function(s){s.classList.add('reveal');});if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});secs.forEach(function(s){io.observe(s);});}else{secs.forEach(function(s){s.classList.add('in');});}var tb=document.querySelector('.topbar');var navAs=Array.from(document.querySelectorAll('.topbar nav a[href^="#"]'));window.addEventListener('scroll',function(){if(tb)tb.classList.toggle('scrolled',window.scrollY>24);var cur='';secs.forEach(function(s){if(window.scrollY+160>=s.offsetTop)cur='#'+s.id;});navAs.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===cur);});},{passive:true});var tiltEls=document.querySelectorAll('.hero-plate,.shot img');if(window.matchMedia('(hover:hover)').matches){tiltEls.forEach(function(el){el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-0.5;var y=(e.clientY-r.top)/r.height-0.5;el.style.transform='perspective(700px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg) scale(1.02)';});el.addEventListener('mouseleave',function(){el.style.transform='';});});}var lb=document.createElement('div');lb.className='lightbox';lb.id='lightbox';lb.innerHTML='<button type="button" class="lightbox-close" aria-label="Close">&times;</button><button type="button" class="lightbox-btn lightbox-prev" aria-label="Prev">&#8249;</button><div class="lightbox-inner"><img class="lightbox-img" id="lbImg" alt="" /><div class="lightbox-cap" id="lbCap"></div></div><button type="button" class="lightbox-btn lightbox-next" aria-label="Next">&#8250;</button>';document.body.appendChild(lb);var shots=Array.from(document.querySelectorAll('#screenshots .shot'));var lbIdx=0,sx=0;function showLb(i){if(!shots.length)return;lbIdx=(i+shots.length)%shots.length;var fig=shots[lbIdx];var im=fig.querySelector('img');var fc=fig.querySelector('figcaption');document.getElementById('lbImg').src=im.getAttribute('src');document.getElementById('lbCap').textContent=fc?fc.textContent:'';lb.classList.add('open');}shots.forEach(function(f,i){var im=f.querySelector('img');if(im)im.addEventListener('click',function(){showLb(i);});});var hp=document.querySelector('.hero-plate');if(hp)hp.addEventListener('click',function(){showLb(0);});lb.querySelector('.lightbox-close').addEventListener('click',function(){lb.classList.remove('open');});lb.querySelector('.lightbox-prev').addEventListener('click',function(){showLb(lbIdx-1);});lb.querySelector('.lightbox-next').addEventListener('click',function(){showLb(lbIdx+1);});lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open');});lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)showLb(dx<0?lbIdx+1:lbIdx-1);},{passive:true});window.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')showLb(lbIdx-1);if(e.key==='ArrowRight')showLb(lbIdx+1);});var ROLE_BUDGET={student:15000,worker:30000};var EVENTS=[{zh:'筆電突然無法開機',en:'Laptop Won’t Boot',dzh:'送修檢測可能花費 $2,400，影響上課／工作進度。',den:'Repair may cost $2,400.',c:[{zh:'官方檢測維修',en:'Official repair',dzh:'花費 -$2,400，保固安心',den:'-$2,400 with warranty',d:-2400},{zh:'朋友協助重灌檢修',en:'DIY / friend fix',dzh:'花費 -$600，省下維修費',den:'-$600 budget fix',d:-600}]},{zh:'好友臨時聚餐邀約',en:'Surprise Dinner Invite',dzh:'好久不見的朋友約吃熱炒聚餐。',den:'Old friends invite you out for dinner.',c:[{zh:'開心出席聚餐',en:'Join dinner',dzh:'花費 -$850，人脈與快樂',den:'-$850 social fun',d:-850},{zh:'改約平價咖啡',en:'Suggest coffee instead',dzh:'花費 -$180，守住彈性預算',den:'-$180 lighter option',d:-180}]},{zh:'意外的兼職／專案獎金',en:'Unexpected Bonus',dzh:'本月完成額外案子，多出一筆 $3,000 收入。',den:'Extra freelance bonus of $3,000!',c:[{zh:'全數存進儲蓄帳戶',en:'Save it all',dzh:'結餘 +$3,000，拉高儲蓄率',den:'+$3,000 to savings',d:3000},{zh:'存一半、犒賞自己一半',en:'Split 50/50',dzh:'結餘 +$1,500，兼顧生活',den:'+$1,500 balanced',d:1500}]},{zh:'交通月票即將到期',en:'Transit Pass Renewal',dzh:'續購通勤月票可省下單程車資。',den:'Renewing your transit pass saves fares.',c:[{zh:'立即續購月票',en:'Renew pass',dzh:'花費 -$1,200，穩定通勤',den:'-$1,200 steady commute',d:-1200},{zh:'改騎單車與步行',en:'Bike & walk more',dzh:'花費 -$300，順便運動',den:'-$300 active & frugal',d:-300}]},{zh:'年度好書與課程特價',en:'Book & Course Sale',dzh:'收藏已久的學習書單打 7 折。',den:'Your saved book list is 30% off.',c:[{zh:'只買最需要的一本',en:'Buy just one',dzh:'花費 -$420，精準投資自己',den:'-$420 focused learning',d:-420},{zh:'一次買齊整套',en:'Buy the bundle',dzh:'花費 -$1,600，壓力較高',den:'-$1,600 big spend',d:-1600}]}];var role='student',ratios={needs:50,wants:30,savings:20},deck=[],step=0,balance=0,savingsPool=0;function setRatio(k,v){v=Math.max(5,Math.min(80,Math.round(v/5)*5));var diff=v-ratios[k];var others=['needs','wants','savings'].filter(function(x){return x!==k;});var o1=others[0],o2=others[1];ratios[k]=v;var rem=100-v;var sumO=ratios[o1]+ratios[o2]||1;ratios[o1]=Math.max(5,Math.min(rem-5,Math.round((ratios[o1]/sumO)*rem/5)*5));ratios[o2]=100-ratios[k]-ratios[o1];if(ratios[o2]<5){ratios[o1]-=(5-ratios[o2]);ratios[o2]=5;}renderLab();}function renderLab(){var total=ROLE_BUDGET[role];var lbl=document.getElementById('totalBudgetLabel');if(lbl)lbl.innerHTML=(currentLang==='zh'?'總預算：':'Total: ')+'<strong>NT$'+total.toLocaleString()+'</strong>（100%）';['needs','wants','savings'].forEach(function(k){var K=k.charAt(0).toUpperCase()+k.slice(1);var rng=document.getElementById('rng'+K);var seg=document.getElementById('seg'+K);var val=document.getElementById('val'+K);if(rng)rng.value=ratios[k];if(seg)seg.style.width=ratios[k]+'%';if(val)val.innerHTML=ratios[k]+'% · <strong>$'+Math.round(total*ratios[k]/100).toLocaleString()+'</strong>';});document.querySelectorAll('.role-tab').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-role')===role);});if(!document.getElementById('labEvents').classList.contains('hidden'))renderEvent();}function renderEvent(){var total=ROLE_BUDGET[role];var rate=Math.max(-99,Math.round((savingsPool/total)*100));document.getElementById('balRemain').textContent=(balance<0?'-$':'$')+Math.abs(balance).toLocaleString();document.getElementById('balSavings').textContent=(savingsPool<0?'-$':'$')+Math.abs(savingsPool).toLocaleString();document.getElementById('balRate').textContent=rate+'%';if(step>=deck.length){document.getElementById('labEvents').classList.add('hidden');document.getElementById('labResult').classList.remove('hidden');var g=rate>=25?'S':rate>=15?'A':rate>=5?'B':'C';document.getElementById('resGrade').textContent=g;document.getElementById('resRate').textContent=(currentLang==='zh'?'最終儲蓄率：':'Final Savings Rate: ')+rate+'%';var notes={S:[['太穩健了！你把緊急預備與享受拿捏得剛剛好。'],['Rock-solid! You balanced savings and life smoothly.']],A:[['表現很棒，距離理想存錢目標只差一點點！'],['Great discipline — very close to your savings goal!']],B:[['勉強守住平衡，建議下月微調彈性享受比例。'],['Barely balanced — trim wants slightly next month.']],C:[['本月赤字偏高，試著提高儲蓄與優先排序必要支出。'],['Deficit alert — prioritize essentials and savings first.']]};document.getElementById('resNote').textContent=notes[g][currentLang==='zh'?0:1][0];return;}var ev=deck[step];document.getElementById('evStep').textContent=(currentLang==='zh'?'事件 ':'Event ')+(step+1)+' / '+deck.length;document.getElementById('evTitle').textContent=currentLang==='zh'?ev.zh:ev.en;document.getElementById('evDesc').textContent=currentLang==='zh'?ev.dzh:ev.den;var cw=document.getElementById('evChoices');cw.innerHTML='';ev.c.forEach(function(ch){var b=document.createElement('button');b.type='button';b.className='choice-btn';b.innerHTML='<strong>'+(currentLang==='zh'?ch.zh:ch.en)+'</strong><span>'+(currentLang==='zh'?ch.dzh:ch.den)+'</span>';b.addEventListener('click',function(){balance+=ch.d;savingsPool+=ch.d;step++;renderEvent();});cw.appendChild(b);});}window.renderBudgetLab=renderLab;document.querySelectorAll('.role-tab').forEach(function(b){b.addEventListener('click',function(){role=b.getAttribute('data-role');renderLab();});});document.querySelectorAll('.step-btn').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-k');var d=parseInt(b.getAttribute('data-d'),10);setRatio(k,ratios[k]+d);});});['needs','wants','savings'].forEach(function(k){var K=k.charAt(0).toUpperCase()+k.slice(1);var rng=document.getElementById('rng'+K);if(rng)rng.addEventListener('input',function(){setRatio(k,parseInt(rng.value,10));});});var brs=document.getElementById('btnResetRatio');if(brs)brs.addEventListener('click',function(){ratios={needs:50,wants:30,savings:20};renderLab();});var bsm=document.getElementById('btnStartMonth');if(bsm)bsm.addEventListener('click',function(){var total=ROLE_BUDGET[role];balance=total;savingsPool=Math.round(total*ratios.savings/100);deck=EVENTS.slice().sort(function(){return Math.random()-0.5;});step=0;document.getElementById('labSetup').classList.add('hidden');document.getElementById('labResult').classList.add('hidden');document.getElementById('labEvents').classList.remove('hidden');renderEvent();});var bpa=document.getElementById('btnPlayAgain');if(bpa)bpa.addEventListener('click',function(){document.getElementById('labResult').classList.add('hidden');document.getElementById('labEvents').classList.add('hidden');document.getElementById('labSetup').classList.remove('hidden');renderLab();});renderLab();})();
-updateDownloadLabel();renderTicket();renderTape();
-fetch('https://api.github.com/repos/corner-ming/xiaoming-ledger-releases/releases/latest').then(function(r){return r.ok?r.json():null;}).then(function(rel){if(!rel||!rel.tag_name)return;latestVersion=rel.tag_name;if(rel.published_at)latestMeta.date=rel.published_at.slice(0,10);const apk=(rel.assets||[]).find(function(a){return /\.apk$/i.test(a.name);});if(apk){document.getElementById('ctaDownload').href=apk.browser_download_url;if(apk.size)latestMeta.sizeMB=(apk.size/1048576).toFixed(1);if(apk.digest)latestMeta.sha=apk.digest.replace(/^sha256:/,'');}updateDownloadLabel();}).catch(function(){});
-const sp=document.getElementById('scrollProgress');if(sp){window.addEventListener('scroll',function(){const h=document.documentElement;const p=h.scrollHeight-h.clientHeight;sp.style.width=(p>0?(h.scrollTop/p)*100:0)+'%';},{passive:true});}
-</script>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#FAF8F2"/>
+          <rect x="13" y="16" width="32" height="30" rx="6" fill="none" stroke="#3A3936" stroke-width="3.8"/>
+          <rect x="20" y="12" width="4.2" height="8" rx="2.1" fill="#3A3936"/>
+          <rect x="28.5" y="12" width="4.2" height="8" rx="2.1" fill="#3A3936"/>
+          <rect x="37" y="12" width="4.2" height="8" rx="2.1" fill="#3A3936"/>
+          <line x1="20" y1="26" x2="34" y2="26" stroke="#C7C4BC" stroke-width="3" stroke-linecap="round"/>
+          <line x1="20" y1="32" x2="31" y2="32" stroke="#C7C4BC" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="42" cy="40" r="13" fill="#FAF8F2"/>
+          <circle cx="42" cy="40" r="11.2" fill="#F5A623"/>
+          <text x="42" y="44.8" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14">$</text>
+        </svg>
+        <span id="navBrand">小明記帳</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#preview" id="navPreview">畫面預覽</a>
+        <a href="#features" id="navFeatures">核心特色</a>
+        <a href="#download" id="navDownload">下載方式</a>
+        <a href="https://corner-ming.github.io/" id="navCreator">玉米先生主頁</a>
+      </nav>
+      <div class="nav-controls">
+        <button class="ctrl-btn" id="themeBtn" type="button" onclick="toggleTheme()">深色</button>
+        <button class="ctrl-btn" id="langBtn" type="button" onclick="toggleLang()">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero" id="preview">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span id="heroEyebrow">Android · 離線本機優先 · v8.0.4</span>
+        </div>
+        <h1 id="heroTitle">安靜、精確的<br />日常記帳工具</h1>
+        <p class="hero-desc" id="heroDesc">離線本機優先、無廣告、無追蹤。結合經典與策展雙首頁排版、多帳本與多幣別帳戶、台灣電子發票自動對獎，以及莫蘭迪色系與內建強制數字字體。</p>
+
+        <div class="testing-gate" id="testingGate">
+          <div class="gate-head">
+            <span id="gateTitle">Google Play 封閉測試下載步驟</span>
+            <span class="gate-badge" id="gateBadge">需先加入群組</span>
+          </div>
+          <div class="gate-steps">
+            <div class="gate-step">
+              <span class="step-num primary">1</span>
+              <div>
+                <a class="step-btn primary" id="step1Btn" href="https://groups.google.com/g/mrcornfriend" target="_blank" rel="noopener">加入 Google Group（mrcornfriend）</a>
+                <span class="step-note" id="step1Note">必填：請先使用手機 Play 商店同一個 Google 帳號點擊「加入群組」，否則無法下載。</span>
+              </div>
+            </div>
+            <div class="gate-step">
+              <span class="step-num secondary">2</span>
+              <div>
+                <a class="step-btn secondary" id="step2Btn" href="https://play.google.com/apps/testing/com.xiaoming.ledger" target="_blank" rel="noopener">前往 Google Play 參與測試並下載</a>
+                <span class="step-note" id="step2Note">加入群組後再開啟此連結成為測試人員，即可從 Google Play 安裝與自動更新。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="secondary-links">
+          <a id="ctaApk" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/latest" download="ledger-v8.0.4.apk">直接下載 APK (v8.0.4)</a>
+          <a id="ctaReleases" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/latest" target="_blank" rel="noopener">版本紀錄</a>
+          <a id="ctaPrivacy" href="privacy.html">隱私權政策</a>
+          <a id="ctaTerms" href="terms.html">服務條款</a>
+        </div>
+      </div>
+
+      <div class="showcase">
+        <div class="phone-frame">
+          <img id="previewImg" src="assets/screen-home.png" alt="小明記帳 經典原版首頁截圖" />
+        </div>
+        <div class="screen-tabs" role="tablist" aria-label="App screenshots">
+          <button class="screen-tab active" type="button" data-src="assets/screen-home.png" data-zh="經典首頁" data-en="Classic" onclick="selectScreen(this)">經典首頁</button>
+          <button class="screen-tab" type="button" data-src="assets/screen-atelier.png" data-zh="策展新版" data-en="Atelier" onclick="selectScreen(this)">策展新版</button>
+          <button class="screen-tab" type="button" data-src="assets/screen-add.png" data-zh="快速記帳" data-en="Quick Add" onclick="selectScreen(this)">快速記帳</button>
+          <button class="screen-tab" type="button" data-src="assets/screen-stats.png" data-zh="現金流向" data-en="Cash Flow" onclick="selectScreen(this)">現金流向</button>
+          <button class="screen-tab" type="button" data-src="assets/screen-accounts.png" data-zh="多幣別帳戶" data-en="Accounts" onclick="selectScreen(this)">多幣別帳戶</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow" id="featEyebrow">CORE FEATURES</div>
+          <h2 class="section-title" id="featTitle">為每天高頻使用打磨的細節</h2>
+        </div>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <span class="pillar-num">01</span>
+          <h3 data-zh="雙首頁自由切換" data-en="Classic & Atelier Home">雙首頁自由切換</h3>
+          <p data-zh="保留資訊完整的「經典原版」與安靜留白的「策展新版」，皆內建動態近 7 日長條圖，點擊無動畫直達該日期。" data-en="Switch between Classic and Atelier layouts—both include a dynamic 7-day bar strip with instant zero-animation day jumping.">保留資訊完整的「經典原版」與安靜留白的「策展新版」，皆內建動態近 7 日長條圖，點擊無動畫直達該日期。</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">02</span>
+          <h3 data-zh="快速記帳與漸進揭露" data-en="Progressive Quick Add">快速記帳與漸進揭露</h3>
+          <p data-zh="48dp 觸控數字鍵盤支援即時加減運算；不計入統計、代墊報銷與分期收折於進階選項，核心紀錄零干擾。" data-en="48dp tactile keypad with live +/- math. Advanced toggles stay tucked away until needed for distraction-free logging.">48dp 觸控數字鍵盤支援即時加減運算；不計入統計、代墊報銷與分期收折於進階選項，核心紀錄零干擾。</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">03</span>
+          <h3 data-zh="台灣電子發票自動對獎" data-en="Auto E-Invoice Checking">台灣電子發票自動對獎</h3>
+          <p data-zh="本機端掃描 QR Code 與收據 OCR；背景與開啟對獎箱時自動同步財政部最新開獎號碼並依期數分組。" data-en="On-device QR and receipt OCR scanning. Automatically syncs official draw numbers in the background and groups receipts by period.">本機端掃描 QR Code 與收據 OCR；背景與開啟對獎箱時自動同步財政部最新開獎號碼並依期數分組。</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">04</span>
+          <h3 data-zh="多帳本、多幣別與淨資產" data-en="Multi-Book & Net Worth">多帳本、多幣別與淨資產</h3>
+          <p data-zh="區隔日常與旅遊帳本，支援外幣餘額原幣與主幣雙重顯示、即時匯率更新（ExchangeRate-API）與淨資產趨勢分析。" data-en="Separate books, dual original/home currency balances, live ExchangeRate-API updates, and 3M–ALL net worth charts.">區隔日常與旅遊帳本，支援外幣餘額原幣與主幣雙重顯示、即時匯率更新（ExchangeRate-API）與淨資產趨勢分析。</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">05</span>
+          <h3 data-zh="離線優先與隱私加密" data-en="Local-First & Encrypted">離線優先與隱私加密</h3>
+          <p data-zh="本機 AES-256-GCM 儲存、PIN 碼鎖定（停用前須先驗證原密碼）、亂序鍵盤、生物辨識與端對端加密 Google Drive 備份。" data-en="Local AES-256-GCM storage, PIN lock with verify-before-disable, shuffled keypad, biometrics, and E2EE Google Drive sync.">本機 AES-256-GCM 儲存、PIN 碼鎖定（停用前須先驗證原密碼）、亂序鍵盤、生物辨識與端對端加密 Google Drive 備份。</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">06</span>
+          <h3 data-zh="莫蘭迪色系與強制數字字體" data-en="Morandi & Bundled Fonts">莫蘭迪色系與強制數字字體</h3>
+          <p data-zh="8 組低飽和莫蘭迪主題色搭配 4 套內建開源數字字體（Inter、Plus Jakarta Sans、Lora、Tinos），不受手機系統字體影響。" data-en="8 Morandi accent tones and 4 bundled numeral fonts (Inter, Plus Jakarta Sans, Lora, Tinos) immune to OEM system overrides.">8 組低飽和莫蘭迪主題色搭配 4 套內建開源數字字體（Inter、Plus Jakarta Sans、Lora、Tinos），不受手機系統字體影響。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow" id="dlEyebrow">GET THE APP</div>
+          <h2 class="section-title" id="dlTitle">選擇下載方式</h2>
+        </div>
+      </div>
+      <div class="download-grid">
+        <div class="dl-card">
+          <h3 data-zh="Google Play 封閉測試（推薦）" data-en="Google Play Closed Test (Recommended)">Google Play 封閉測試（推薦）</h3>
+          <p data-zh="因目前處於封閉測試階段，請務必「先加入 Google Group」，再開啟測試下載頁，否則 Play 商店會顯示無法存取。" data-en="While in Closed Testing, you must join the Google Group first before opening the Play testing link, or Google Play will block access.">因目前處於封閉測試階段，請務必「先加入 Google Group」，再開啟測試下載頁，否則 Play 商店會顯示無法存取。</p>
+          <div class="dl-actions">
+            <a class="step-btn primary" href="https://groups.google.com/g/mrcornfriend" target="_blank" rel="noopener" data-zh="1. 加入測試群組" data-en="1. Join Group">1. 加入測試群組</a>
+            <a class="step-btn secondary" href="https://play.google.com/apps/testing/com.xiaoming.ledger" target="_blank" rel="noopener" data-zh="2. Play 測試下載" data-en="2. Open Play Test">2. Play 測試下載</a>
+          </div>
+        </div>
+        <div class="dl-card">
+          <h3 data-zh="直接下載安裝檔（APK）" data-en="Direct APK Download">直接下載安裝檔（APK）</h3>
+          <p data-zh="由 GitHub Releases 官方倉庫發布，支援直接下載安裝並可隨時查看完整版本更新紀錄。" data-en="Published directly via GitHub Releases with full changelogs and instant offline installation.">由 GitHub Releases 官方倉庫發布，支援直接下載安裝並可隨時查看完整版本更新紀錄。</p>
+          <div class="dl-actions">
+            <a class="step-btn secondary" id="dlCardApk" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/latest" download="ledger-v8.0.4.apk">下載 APK (v8.0.4)</a>
+            <a class="step-btn secondary" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/latest" target="_blank" rel="noopener" data-zh="查看版本紀錄" data-en="View Releases">查看版本紀錄</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div id="footerCopy">© 2026 小明記帳 · 由 玉米先生（Mr.corn）獨立開發</div>
+      <div class="footer-links">
+        <a href="https://corner-ming.github.io/" id="ftCreator">玉米先生主頁</a>
+        <a href="privacy.html" id="ftPrivacy">隱私權政策</a>
+        <a href="terms.html" id="ftTerms">服務條款</a>
+        <a href="https://github.com/corner-ming/xiaoming-ledger-releases" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentLang = 'zh';
+    let latestVersion = 'v8.0.4';
+
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const savedTheme = localStorage.getItem('xm_theme');
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+
+    function updateThemeBtn() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const btn = document.getElementById('themeBtn');
+      if (currentLang === 'zh') {
+        btn.textContent = dark ? '淺色' : '深色';
+      } else {
+        btn.textContent = dark ? 'Light' : 'Dark';
+      }
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (dark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('xm_theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('xm_theme', 'dark');
+      }
+      updateThemeBtn();
+    }
+
+    function selectScreen(btn) {
+      const img = document.getElementById('previewImg');
+      document.querySelectorAll('.screen-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      img.style.opacity = '0.3';
+      setTimeout(() => {
+        img.src = btn.dataset.src;
+        img.alt = btn.textContent;
+        img.style.opacity = '1';
+      }, 100);
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      const zh = currentLang === 'zh';
+      document.documentElement.lang = zh ? 'zh-Hant' : 'en';
+      document.getElementById('langBtn').textContent = zh ? 'EN' : '繁中';
+      document.getElementById('navBrand').textContent = zh ? '小明記帳' : 'Xiaoming Ledger';
+      document.getElementById('navPreview').textContent = zh ? '畫面預覽' : 'Preview';
+      document.getElementById('navFeatures').textContent = zh ? '核心特色' : 'Features';
+      document.getElementById('navDownload').textContent = zh ? '下載方式' : 'Download';
+      document.getElementById('navCreator').textContent = zh ? '玉米先生主頁' : 'Mr.corn';
+      document.getElementById('heroEyebrow').textContent = zh
+        ? `Android · 離線本機優先 · ${latestVersion}`
+        : `Android · Local-First · ${latestVersion}`;
+      document.getElementById('heroTitle').innerHTML = zh
+        ? '安靜、精確的<br />日常記帳工具'
+        : 'Quiet, precise<br />daily expense tracking';
+      document.getElementById('heroDesc').textContent = zh
+        ? '離線本機優先、無廣告、無追蹤。結合經典與策展雙首頁排版、多帳本與多幣別帳戶、台灣電子發票自動對獎，以及莫蘭迪色系與內建強制數字字體。'
+        : 'Offline-first, zero ads, no tracking. Classic & Atelier home layouts, multi-currency accounts, automatic Taiwan e-invoice checking, Morandi tones, and bundled numeral fonts.';
+      document.getElementById('gateTitle').textContent = zh
+        ? 'Google Play 封閉測試下載步驟'
+        : 'Google Play Closed Test Steps';
+      document.getElementById('gateBadge').textContent = zh
+        ? '需先加入群組'
+        : 'Group Required First';
+      document.getElementById('step1Btn').textContent = zh
+        ? '加入 Google Group（mrcornfriend）'
+        : 'Join Google Group (mrcornfriend)';
+      document.getElementById('step1Note').textContent = zh
+        ? '必填：請先使用手機 Play 商店同一個 Google 帳號點擊「加入群組」，否則無法下載。'
+        : 'Required: Join using the same Google account signed in to Google Play, or download will be blocked.';
+      document.getElementById('step2Btn').textContent = zh
+        ? '前往 Google Play 參與測試並下載'
+        : 'Open Google Play Testing Page';
+      document.getElementById('step2Note').textContent = zh
+        ? '加入群組後再開啟此連結成為測試人員，即可從 Google Play 安裝與自動更新。'
+        : 'After joining, opt in as a tester to install and receive updates via Google Play.';
+      document.getElementById('ctaApk').textContent = zh
+        ? `直接下載 APK (${latestVersion})`
+        : `Direct APK (${latestVersion})`;
+      document.getElementById('dlCardApk').textContent = zh
+        ? `下載 APK (${latestVersion})`
+        : `Download APK (${latestVersion})`;
+      document.getElementById('ctaReleases').textContent = zh ? '版本紀錄' : 'Releases';
+      document.getElementById('ctaPrivacy').textContent = zh ? '隱私權政策' : 'Privacy';
+      document.getElementById('ctaTerms').textContent = zh ? '服務條款' : 'Terms';
+      document.getElementById('featTitle').textContent = zh
+        ? '為每天高頻使用打磨的細節'
+        : 'Refined for high-frequency daily use';
+      document.getElementById('dlTitle').textContent = zh ? '選擇下載方式' : 'Choose how to install';
+      document.getElementById('footerCopy').textContent = zh
+        ? '© 2026 小明記帳 · 由 玉米先生（Mr.corn）獨立開發'
+        : '© 2026 Xiaoming Ledger · Built independently by Mr.corn';
+      document.getElementById('ftCreator').textContent = zh ? '玉米先生主頁' : 'Mr.corn';
+      document.getElementById('ftPrivacy').textContent = zh ? '隱私權政策' : 'Privacy Policy';
+      document.getElementById('ftTerms').textContent = zh ? '服務條款' : 'Terms of Service';
+
+      document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+        el.textContent = zh ? el.dataset.zh : el.dataset.en;
+      });
+      updateThemeBtn();
+    }
+
+    updateThemeBtn();
+
+    fetch('https://api.github.com/repos/corner-ming/xiaoming-ledger-releases/releases/latest')
+      .then(r => r.ok ? r.json() : null)
+      .then(rel => {
+        if (!rel || !Array.isArray(rel.assets)) return;
+        const apk = rel.assets.find(a => a.name && a.name.toLowerCase().endsWith('.apk'));
+        if (rel.tag_name) {
+          latestVersion = rel.tag_name;
+          document.getElementById('heroEyebrow').textContent = currentLang === 'zh'
+            ? `Android · 離線本機優先 · ${latestVersion}`
+            : `Android · Local-First · ${latestVersion}`;
+        }
+        if (apk && apk.browser_download_url) {
+          ['ctaApk', 'dlCardApk'].forEach(id => {
+            const el = document.getElementById(id);
+            el.href = apk.browser_download_url;
+            el.setAttribute('download', apk.name);
+          });
+          document.getElementById('ctaApk').textContent = currentLang === 'zh'
+            ? `直接下載 APK (${latestVersion})`
+            : `Direct APK (${latestVersion})`;
+          document.getElementById('dlCardApk').textContent = currentLang === 'zh'
+            ? `下載 APK (${latestVersion})`
+            : `Download APK (${latestVersion})`;
+        }
+      })
+      .catch(() => {});
+  </script>
 </body>
 </html>
