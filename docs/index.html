@@ -12,10 +12,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="小明記帳 — 安靜、精確的日常記帳工具" />
-  <meta property="og:description" content="離線本機優先、無廣告、無追蹤的 Android 個人財務管理工具。整合多帳本、多幣別、電子發票自動對獎與加密備份。" />
+  <meta property="og:description" content="離線本機優先、無廣告、無追蹤的 Android 個人財務管理工具。" />
   <meta property="og:url" content="https://corner-ming.github.io/xiaoming-ledger-releases/" />
   <meta property="og:locale" content="zh_TW" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Xiaoming Ledger — Quiet, Precise Daily Finance" />
   <meta name="twitter:description" content="Local-first, ad-free Android expense tracker with multi-currency accounts, e-invoice OCR, and E2EE backup." />
   <script type="application/ld+json">
@@ -44,10 +44,12 @@
       --line-soft: #E7E6E1;
       --accent: #967346;
       --accent-hover: #826239;
-      --sage: #5D7A68;
-      --nav-bg: rgba(247, 247, 245, 0.84);
+      --income: #1F9D5C;
+      --expense: #E04848;
+      --transfer: #2F7CF6;
+      --nav-bg: rgba(247, 247, 245, 0.86);
       --frame-border: #D9D8D3;
-      --shadow-phone: 0 24px 60px rgba(27, 28, 26, 0.12), 0 4px 12px rgba(27, 28, 26, 0.05);
+      --shadow-phone: 0 22px 54px rgba(27, 28, 26, 0.10), 0 4px 12px rgba(27, 28, 26, 0.04);
       --sans: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
       --serif: "Lora", "Noto Sans TC", Georgia, serif;
     }
@@ -63,8 +65,10 @@
       --line-soft: rgba(255, 255, 255, 0.08);
       --accent: #C29B6B;
       --accent-hover: #D2AE80;
-      --sage: #7DA08A;
-      --nav-bg: rgba(9, 10, 12, 0.82);
+      --income: #34C27A;
+      --expense: #F06262;
+      --transfer: #5A9BFF;
+      --nav-bg: rgba(9, 10, 12, 0.84);
       --frame-border: rgba(255, 255, 255, 0.14);
       --shadow-phone: 0 28px 70px rgba(0, 0, 0, 0.55);
     }
@@ -82,7 +86,7 @@
     }
     a { color: inherit; text-decoration: none; }
 
-    /* Sticky Editorial Topbar */
+    /* Sticky Editorial Topbar (clean wordmark, no logo) */
     .topbar {
       position: sticky;
       top: 0;
@@ -96,26 +100,16 @@
       max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
-      height: 62px;
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
       font-weight: 700;
-      font-size: 15px;
-      letter-spacing: -0.01em;
-    }
-    .brand-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      flex-shrink: 0;
+      font-size: 15.5px;
+      letter-spacing: -0.02em;
     }
     .nav-links {
       display: flex;
@@ -143,10 +137,7 @@
       cursor: pointer;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
-    .ctrl-btn:hover {
-      color: var(--text);
-      border-color: var(--text-tertiary);
-    }
+    .ctrl-btn:hover { color: var(--text); border-color: var(--text-tertiary); }
 
     .container {
       max-width: 1120px;
@@ -224,7 +215,7 @@
     .gate-steps {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     .gate-step {
       display: grid;
@@ -244,15 +235,8 @@
       font-family: var(--serif);
       margin-top: 2px;
     }
-    .step-num.primary {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-    .step-num.secondary {
-      background: var(--surface-soft);
-      color: var(--text);
-      border: 1px solid var(--line);
-    }
+    .step-num.primary { background: var(--accent); color: #FFFFFF; }
+    .step-num.secondary { background: var(--surface-soft); color: var(--text); border: 1px solid var(--line); }
     .step-btn {
       display: inline-flex;
       align-items: center;
@@ -262,18 +246,11 @@
       border-radius: 10px;
       font-size: 13.5px;
       font-weight: 600;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
-    .step-btn.primary {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
+    .step-btn.primary { background: var(--accent); color: #FFFFFF; }
     .step-btn.primary:hover { background: var(--accent-hover); }
-    .step-btn.secondary {
-      background: var(--surface-soft);
-      color: var(--text);
-      border: 1px solid var(--line);
-    }
+    .step-btn.secondary { background: var(--surface-soft); color: var(--text); border: 1px solid var(--line); }
     .step-btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
     .step-note {
       display: block;
@@ -295,36 +272,168 @@
       border-bottom: 1px solid var(--line);
       transition: color 0.15s ease, border-color 0.15s ease;
     }
-    .secondary-links a:hover {
-      color: var(--text);
-      border-color: var(--text);
-    }
+    .secondary-links a:hover { color: var(--text); border-color: var(--text); }
 
-    /* Interactive Device Showcase */
+    /* Pure Synthetic Demo Phone Preview (ZERO real user data) */
     .showcase {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
     .phone-frame {
-      width: 286px;
-      aspect-ratio: 1080 / 2340;
+      width: 292px;
+      height: 548px;
       border-radius: 34px;
-      padding: 8px;
-      background: var(--surface);
+      padding: 18px 16px 14px;
+      background: var(--bg);
       border: 1px solid var(--frame-border);
       box-shadow: var(--shadow-phone);
+      display: flex;
+      flex-direction: column;
+      position: relative;
       overflow: hidden;
     }
-    .phone-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 26px;
-      display: block;
-      transition: opacity 0.2s ease;
+    .demo-caption {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.04em;
     }
+    .mock-screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+    .mock-screen.active { display: flex; }
+    .mock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .mock-sub { font-size: 11px; color: var(--text-tertiary); font-weight: 400; }
+    .mock-amount {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .mock-row-stats {
+      display: flex;
+      gap: 12px;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .mock-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 36px;
+      margin-top: 4px;
+    }
+    .mock-bar {
+      flex: 1;
+      border-radius: 2px;
+      background: var(--line);
+    }
+    .mock-bar.hi { background: var(--accent); }
+    .mock-divider { height: 1px; background: var(--line-soft); }
+    .mock-list { display: flex; flex-direction: column; gap: 10px; margin-top: 2px; }
+    .mock-tx {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .mock-tx-left { display: flex; align-items: center; gap: 8px; }
+    .mock-stripe { width: 3px; height: 22px; border-radius: 2px; background: var(--accent); }
+    .mock-tx-title { font-weight: 600; line-height: 1.25; }
+    .mock-tx-meta { font-size: 10.5px; color: var(--text-tertiary); }
+    .mock-tx-amt { font-family: var(--serif); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .mock-tx-amt.inc { color: var(--income); }
+    .mock-tx-amt.exp { color: var(--expense); }
+    .mock-tx-amt.trf { color: var(--transfer); }
+    .mock-progress {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .mock-progress > i { display: block; height: 100%; background: var(--accent); }
+    .mock-two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 1px 0.85fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .mock-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .mock-tile {
+      height: 48px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+    .mock-tile.sel {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .mock-pad {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: var(--surface-soft);
+      padding: 6px;
+      border-radius: 12px;
+    }
+    .mock-key {
+      height: 36px;
+      border-radius: 8px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: var(--serif);
+    }
+    .mock-key.save {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--sans);
+      font-size: 11px;
+    }
+    .mock-nav {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      font-size: 10px;
+      color: var(--text-tertiary);
+    }
+    .mock-nav span.on { color: var(--accent); font-weight: 700; }
+
     .screen-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -394,20 +503,9 @@
       display: block;
       margin-bottom: 8px;
     }
-    .pillar h3 {
-      margin: 0 0 8px;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .pillar p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-    }
+    .pillar h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .pillar p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.7; }
 
-    /* Download Comparison Grid */
     .download-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -422,25 +520,10 @@
       flex-direction: column;
       gap: 14px;
     }
-    .dl-card h3 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-    }
-    .dl-card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-    }
-    .dl-actions {
-      margin-top: auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .dl-card h3 { margin: 0; font-size: 18px; font-weight: 700; }
+    .dl-card p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.7; }
+    .dl-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--line-soft);
       padding: 28px 0 40px;
@@ -454,19 +537,11 @@
       flex-wrap: wrap;
       gap: 14px;
     }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
     .footer-links a:hover { color: var(--text); }
 
     @media (max-width: 880px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding: 36px 0 48px;
-      }
+      .hero { grid-template-columns: 1fr; gap: 40px; padding: 36px 0 48px; }
       .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .download-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
@@ -480,23 +555,9 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#top">
-        <svg class="brand-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="64" height="64" rx="14" fill="#FAF8F2"/>
-          <rect x="13" y="16" width="32" height="30" rx="6" fill="none" stroke="#3A3936" stroke-width="3.8"/>
-          <rect x="20" y="12" width="4.2" height="8" rx="2.1" fill="#3A3936"/>
-          <rect x="28.5" y="12" width="4.2" height="8" rx="2.1" fill="#3A3936"/>
-          <rect x="37" y="12" width="4.2" height="8" rx="2.1" fill="#3A3936"/>
-          <line x1="20" y1="26" x2="34" y2="26" stroke="#C7C4BC" stroke-width="3" stroke-linecap="round"/>
-          <line x1="20" y1="32" x2="31" y2="32" stroke="#C7C4BC" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="42" cy="40" r="13" fill="#FAF8F2"/>
-          <circle cx="42" cy="40" r="11.2" fill="#F5A623"/>
-          <text x="42" y="44.8" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="14">$</text>
-        </svg>
-        <span id="navBrand">小明記帳</span>
-      </a>
+      <a class="brand" href="#top" id="navBrand">小明記帳</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#preview" id="navPreview">畫面預覽</a>
+        <a href="#preview" id="navPreview">介面預覽</a>
         <a href="#features" id="navFeatures">核心特色</a>
         <a href="#download" id="navDownload">下載方式</a>
         <a href="https://corner-ming.github.io/" id="navCreator">玉米先生主頁</a>
@@ -550,23 +611,232 @@
       </div>
 
       <div class="showcase">
-        <div class="phone-frame">
-          <img id="previewImg" src="assets/screen-home.png" alt="小明記帳 經典原版首頁截圖" />
+        <div class="phone-frame" aria-label="Synthetic demo preview">
+          <!-- Classic Home (Synthetic Demo Data) -->
+          <div class="mock-screen active" data-screen="classic">
+            <div class="mock-top">
+              <span data-zh="日常帳本" data-en="Daily Ledger">日常帳本</span>
+              <span class="mock-sub" data-zh="天 · 12/27" data-en="Day · Dec 27">天 · 12/27</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
+              <div>
+                <div class="mock-sub" data-zh="今日支出" data-en="Spent Today">今日支出</div>
+                <div class="mock-amount">NT$280</div>
+              </div>
+              <div class="mock-bars" style="width:86px;">
+                <div class="mock-bar" style="height:45%"></div>
+                <div class="mock-bar" style="height:70%"></div>
+                <div class="mock-bar" style="height:30%"></div>
+                <div class="mock-bar" style="height:88%"></div>
+                <div class="mock-bar" style="height:55%"></div>
+                <div class="mock-bar" style="height:35%"></div>
+                <div class="mock-bar hi" style="height:60%"></div>
+              </div>
+            </div>
+            <div class="mock-row-stats">
+              <span style="color:var(--income)" data-zh="收 NT$0" data-en="In NT$0">收 NT$0</span>
+              <span style="color:var(--expense)" data-zh="結餘 -NT$280" data-en="Net -NT$280">結餘 -NT$280</span>
+            </div>
+            <div class="mock-progress"><i style="width:56%"></i></div>
+            <div class="mock-list">
+              <div class="mock-tx">
+                <div class="mock-tx-left">
+                  <div class="mock-stripe"></div>
+                  <div><div class="mock-tx-title" data-zh="午間定食" data-en="Lunch Set">午間定食</div><div class="mock-tx-meta" data-zh="現金 · 示範店家" data-en="Cash · Demo Cafe">現金 · 示範店家</div></div>
+                </div>
+                <div class="mock-tx-amt exp">-NT$160</div>
+              </div>
+              <div class="mock-tx">
+                <div class="mock-tx-left">
+                  <div class="mock-stripe" style="background:var(--transfer)"></div>
+                  <div><div class="mock-tx-title" data-zh="手沖咖啡" data-en="Pour-over Coffee">手沖咖啡</div><div class="mock-tx-meta" data-zh="行動支付 · 示範" data-en="Mobile Pay · Demo">行動支付 · 示範</div></div>
+                </div>
+                <div class="mock-tx-amt exp">-NT$120</div>
+              </div>
+              <div class="mock-tx">
+                <div class="mock-tx-left">
+                  <div class="mock-stripe" style="background:var(--income)"></div>
+                  <div><div class="mock-tx-title" data-zh="轉帳" data-en="Transfer">轉帳</div><div class="mock-tx-meta" data-zh="銀行 → 現金" data-en="Bank → Cash">銀行 → 現金</div></div>
+                </div>
+                <div class="mock-tx-amt trf">NT$1,000</div>
+              </div>
+            </div>
+            <div class="mock-nav">
+              <span class="on" data-zh="主頁" data-en="Home">主頁</span>
+              <span data-zh="統計" data-en="Stats">統計</span>
+              <span data-zh="帳戶" data-en="Accounts">帳戶</span>
+              <span data-zh="設定" data-en="Settings">設定</span>
+            </div>
+          </div>
+
+          <!-- Atelier Home (Synthetic Demo Data) -->
+          <div class="mock-screen" data-screen="atelier">
+            <div class="mock-top">
+              <span data-zh="日常帳本" data-en="Daily Ledger">日常帳本</span>
+              <span class="mock-sub" data-zh="策展新版" data-en="Atelier">策展新版</span>
+            </div>
+            <div style="display:flex;gap:14px;font-size:11.5px;color:var(--text-tertiary);">
+              <span style="color:var(--text);font-weight:700;border-bottom:2px solid var(--text);padding-bottom:2px;" data-zh="天" data-en="D">天</span>
+              <span data-zh="週" data-en="W">週</span>
+              <span data-zh="月" data-en="M">月</span>
+              <span data-zh="年" data-en="Y">年</span>
+            </div>
+            <div class="mock-two-col">
+              <div>
+                <div class="mock-sub" data-zh="今日支出" data-en="Spent">今日支出</div>
+                <div class="mock-amount" style="font-size:28px;">NT$280</div>
+                <div class="mock-sub" data-zh="剩 NT$220" data-en="Left NT$220">剩 NT$220</div>
+              </div>
+              <div style="height:56px;background:var(--line-soft)"></div>
+              <div style="display:flex;flex-direction:column;gap:4px;font-size:11px;font-variant-numeric:tabular-nums;">
+                <div style="display:flex;justify-content:space-between;"><span class="mock-sub" data-zh="收" data-en="In">收</span><span style="color:var(--income)">NT$0</span></div>
+                <div style="display:flex;justify-content:space-between;"><span class="mock-sub" data-zh="支" data-en="Out">支</span><span style="color:var(--expense)">NT$280</span></div>
+                <div style="display:flex;justify-content:space-between;"><span class="mock-sub" data-zh="餘" data-en="Net">餘</span><span style="font-weight:600">-NT$280</span></div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+              <span class="mock-sub" data-zh="近 7 日支出" data-en="7D TREND">近 7 日支出</span>
+              <div class="mock-bars" style="width:92px;height:20px;">
+                <div class="mock-bar" style="height:40%"></div>
+                <div class="mock-bar" style="height:75%"></div>
+                <div class="mock-bar" style="height:30%"></div>
+                <div class="mock-bar hi" style="height:95%"></div>
+                <div class="mock-bar" style="height:50%"></div>
+                <div class="mock-bar" style="height:30%"></div>
+                <div class="mock-bar" style="height:55%"></div>
+              </div>
+            </div>
+            <div class="mock-divider"></div>
+            <div class="mock-list">
+              <div class="mock-tx">
+                <div class="mock-tx-left"><div class="mock-stripe"></div><div><div class="mock-tx-title" data-zh="午間定食" data-en="Lunch Set">午間定食</div><div class="mock-tx-meta" data-zh="現金" data-en="Cash">現金</div></div></div>
+                <div class="mock-tx-amt exp">-NT$160</div>
+              </div>
+              <div class="mock-tx">
+                <div class="mock-tx-left"><div class="mock-stripe" style="background:var(--transfer)"></div><div><div class="mock-tx-title" data-zh="手沖咖啡" data-en="Pour-over">手沖咖啡</div><div class="mock-tx-meta" data-zh="行動支付" data-en="Wallet">行動支付</div></div></div>
+                <div class="mock-tx-amt exp">-NT$120</div>
+              </div>
+            </div>
+            <div class="mock-nav">
+              <span class="on" data-zh="主頁" data-en="Home">主頁</span>
+              <span data-zh="統計" data-en="Stats">統計</span>
+              <span data-zh="帳戶" data-en="Accounts">帳戶</span>
+              <span data-zh="設定" data-en="Settings">設定</span>
+            </div>
+          </div>
+
+          <!-- Quick Add (Synthetic Demo Data) -->
+          <div class="mock-screen" data-screen="add">
+            <div class="mock-top">
+              <span data-zh="快速記帳" data-en="Quick Add">快速記帳</span>
+              <span class="mock-sub" data-zh="支出 · 示範帳戶" data-en="Expense · Demo">支出 · 示範帳戶</span>
+            </div>
+            <div class="mock-grid">
+              <div class="mock-tile sel" data-zh="早餐" data-en="B'fast">早餐</div>
+              <div class="mock-tile" data-zh="午餐" data-en="Lunch">午餐</div>
+              <div class="mock-tile" data-zh="晚餐" data-en="Dinner">晚餐</div>
+              <div class="mock-tile" data-zh="飲品" data-en="Drink">飲品</div>
+              <div class="mock-tile" data-zh="交通" data-en="Transit">交通</div>
+              <div class="mock-tile" data-zh="購物" data-en="Shop">購物</div>
+              <div class="mock-tile" data-zh="居家" data-en="Home">居家</div>
+              <div class="mock-tile" data-zh="更多" data-en="More">更多</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;padding:6px 4px 0;">
+              <span class="mock-sub">TWD</span>
+              <span class="mock-amount" style="font-size:28px;">NT$120</span>
+            </div>
+            <div class="mock-pad">
+              <div class="mock-key">7</div><div class="mock-key">8</div><div class="mock-key">9</div><div class="mock-key">⌫</div>
+              <div class="mock-key">4</div><div class="mock-key">5</div><div class="mock-key">6</div><div class="mock-key">+</div>
+              <div class="mock-key">1</div><div class="mock-key">2</div><div class="mock-key">3</div><div class="mock-key">−</div>
+              <div class="mock-key">C</div><div class="mock-key">0</div><div class="mock-key">.</div><div class="mock-key save" data-zh="儲存" data-en="Save">儲存</div>
+            </div>
+          </div>
+
+          <!-- Stats Cash Flow (Synthetic Demo Data) -->
+          <div class="mock-screen" data-screen="stats">
+            <div class="mock-top">
+              <span data-zh="統計 · 現金流向" data-en="Cash Flow">統計 · 現金流向</span>
+              <span class="mock-sub">2026</span>
+            </div>
+            <div class="mock-sub" data-zh="近六個月收支趨勢（示範資料）" data-en="6-month trend (demo data)">近六個月收支趨勢（示範資料）</div>
+            <div class="mock-bars" style="height:128px;padding-bottom:6px;border-bottom:1px solid var(--line-soft);gap:10px;">
+              <div style="flex:1;display:flex;gap:2px;align-items:flex-end;height:100%;"><div class="mock-bar" style="height:68%;background:var(--income)"></div><div class="mock-bar" style="height:46%;background:var(--expense)"></div></div>
+              <div style="flex:1;display:flex;gap:2px;align-items:flex-end;height:100%;"><div class="mock-bar" style="height:72%;background:var(--income)"></div><div class="mock-bar" style="height:58%;background:var(--expense)"></div></div>
+              <div style="flex:1;display:flex;gap:2px;align-items:flex-end;height:100%;"><div class="mock-bar" style="height:80%;background:var(--income)"></div><div class="mock-bar" style="height:52%;background:var(--expense)"></div></div>
+              <div style="flex:1;display:flex;gap:2px;align-items:flex-end;height:100%;"><div class="mock-bar" style="height:76%;background:var(--income)"></div><div class="mock-bar" style="height:61%;background:var(--expense)"></div></div>
+              <div style="flex:1;display:flex;gap:2px;align-items:flex-end;height:100%;"><div class="mock-bar" style="height:90%;background:var(--income)"></div><div class="mock-bar" style="height:49%;background:var(--expense)"></div></div>
+            </div>
+            <div class="mock-row-stats">
+              <span style="color:var(--income)" data-zh="● 收入" data-en="● Income">● 收入</span>
+              <span style="color:var(--expense)" data-zh="● 支出" data-en="● Expense">● 支出</span>
+            </div>
+            <div class="mock-list" style="margin-top:6px;">
+              <div class="mock-tx"><span data-zh="本月收入（示範）" data-en="Income (Demo)">本月收入（示範）</span><span class="mock-tx-amt inc">NT$42,000</span></div>
+              <div class="mock-tx"><span data-zh="本月支出（示範）" data-en="Expense (Demo)">本月支出（示範）</span><span class="mock-tx-amt exp">NT$21,600</span></div>
+              <div class="mock-tx"><span data-zh="儲蓄率" data-en="Savings Rate">儲蓄率</span><span class="mock-tx-amt">48.6%</span></div>
+            </div>
+            <div class="mock-nav">
+              <span data-zh="主頁" data-en="Home">主頁</span>
+              <span class="on" data-zh="統計" data-en="Stats">統計</span>
+              <span data-zh="帳戶" data-en="Accounts">帳戶</span>
+              <span data-zh="設定" data-en="Settings">設定</span>
+            </div>
+          </div>
+
+          <!-- Multi-Currency Accounts (100% Synthetic Demo Data) -->
+          <div class="mock-screen" data-screen="accounts">
+            <div class="mock-top">
+              <span data-zh="帳戶（示範資料）" data-en="Accounts (Demo)">帳戶（示範資料）</span>
+              <span class="mock-sub">FX</span>
+            </div>
+            <div>
+              <div class="mock-sub" data-zh="總資產（示範）" data-en="Total Assets (Demo)">總資產（示範）</div>
+              <div class="mock-amount" style="font-size:28px;">NT$82,400</div>
+            </div>
+            <div class="mock-progress"><i style="width:76%"></i></div>
+            <div class="mock-list">
+              <div class="mock-tx">
+                <div class="mock-tx-left"><div class="mock-stripe" style="background:var(--income)"></div><div><div class="mock-tx-title" data-zh="示範現金" data-en="Demo Cash">示範現金</div><div class="mock-tx-meta">TWD</div></div></div>
+                <div class="mock-tx-amt">NT$6,400</div>
+              </div>
+              <div class="mock-tx">
+                <div class="mock-tx-left"><div class="mock-stripe"></div><div><div class="mock-tx-title" data-zh="示範銀行" data-en="Demo Bank">示範銀行</div><div class="mock-tx-meta">TWD</div></div></div>
+                <div class="mock-tx-amt">NT$64,540</div>
+              </div>
+              <div class="mock-tx">
+                <div class="mock-tx-left"><div class="mock-stripe" style="background:var(--transfer)"></div><div><div class="mock-tx-title" data-zh="日圓帳戶" data-en="JPY Wallet">日圓帳戶</div><div class="mock-tx-meta">JPY · ≈ NT$3,780</div></div></div>
+                <div class="mock-tx-amt">¥18,000</div>
+              </div>
+              <div class="mock-tx">
+                <div class="mock-tx-left"><div class="mock-stripe" style="background:var(--text-tertiary)"></div><div><div class="mock-tx-title" data-zh="美元帳戶" data-en="USD Wallet">美元帳戶</div><div class="mock-tx-meta">USD · ≈ NT$7,680</div></div></div>
+                <div class="mock-tx-amt">$240</div>
+              </div>
+            </div>
+            <div class="mock-nav">
+              <span data-zh="主頁" data-en="Home">主頁</span>
+              <span data-zh="統計" data-en="Stats">統計</span>
+              <span class="on" data-zh="帳戶" data-en="Accounts">帳戶</span>
+              <span data-zh="設定" data-en="Settings">設定</span>
+            </div>
+          </div>
         </div>
-        <div class="screen-tabs" role="tablist" aria-label="App screenshots">
-          <button class="screen-tab active" type="button" data-src="assets/screen-home.png" data-zh="經典首頁" data-en="Classic" onclick="selectScreen(this)">經典首頁</button>
-          <button class="screen-tab" type="button" data-src="assets/screen-atelier.png" data-zh="策展新版" data-en="Atelier" onclick="selectScreen(this)">策展新版</button>
-          <button class="screen-tab" type="button" data-src="assets/screen-add.png" data-zh="快速記帳" data-en="Quick Add" onclick="selectScreen(this)">快速記帳</button>
-          <button class="screen-tab" type="button" data-src="assets/screen-stats.png" data-zh="現金流向" data-en="Cash Flow" onclick="selectScreen(this)">現金流向</button>
-          <button class="screen-tab" type="button" data-src="assets/screen-accounts.png" data-zh="多幣別帳戶" data-en="Accounts" onclick="selectScreen(this)">多幣別帳戶</button>
+
+        <div class="screen-tabs" role="tablist" aria-label="Demo preview tabs">
+          <button class="screen-tab active" type="button" data-target="classic" data-zh="經典首頁" data-en="Classic" onclick="selectScreen(this)">經典首頁</button>
+          <button class="screen-tab" type="button" data-target="atelier" data-zh="策展新版" data-en="Atelier" onclick="selectScreen(this)">策展新版</button>
+          <button class="screen-tab" type="button" data-target="add" data-zh="快速記帳" data-en="Quick Add" onclick="selectScreen(this)">快速記帳</button>
+          <button class="screen-tab" type="button" data-target="stats" data-zh="現金流向" data-en="Cash Flow" onclick="selectScreen(this)">現金流向</button>
+          <button class="screen-tab" type="button" data-target="accounts" data-zh="多幣別帳戶" data-en="Accounts" onclick="selectScreen(this)">多幣別帳戶</button>
         </div>
+        <span class="demo-caption" id="demoCaption">以上預覽皆使用純示範資料呈現，不含任何真實個人帳務。</span>
       </div>
     </section>
 
     <section class="section" id="features">
       <div class="section-head">
         <div>
-          <div class="section-eyebrow" id="featEyebrow">CORE FEATURES</div>
+          <div class="section-eyebrow">CORE FEATURES</div>
           <h2 class="section-title" id="featTitle">為每天高頻使用打磨的細節</h2>
         </div>
       </div>
@@ -607,7 +877,7 @@
     <section class="section" id="download">
       <div class="section-head">
         <div>
-          <div class="section-eyebrow" id="dlEyebrow">GET THE APP</div>
+          <div class="section-eyebrow">GET THE APP</div>
           <h2 class="section-title" id="dlTitle">選擇下載方式</h2>
         </div>
       </div>
@@ -656,12 +926,9 @@
 
     function updateThemeBtn() {
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const btn = document.getElementById('themeBtn');
-      if (currentLang === 'zh') {
-        btn.textContent = dark ? '淺色' : '深色';
-      } else {
-        btn.textContent = dark ? 'Light' : 'Dark';
-      }
+      document.getElementById('themeBtn').textContent = currentLang === 'zh'
+        ? (dark ? '淺色' : '深色')
+        : (dark ? 'Light' : 'Dark');
     }
 
     function toggleTheme() {
@@ -677,15 +944,12 @@
     }
 
     function selectScreen(btn) {
-      const img = document.getElementById('previewImg');
+      const target = btn.dataset.target;
       document.querySelectorAll('.screen-tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
-      img.style.opacity = '0.3';
-      setTimeout(() => {
-        img.src = btn.dataset.src;
-        img.alt = btn.textContent;
-        img.style.opacity = '1';
-      }, 100);
+      document.querySelectorAll('.mock-screen').forEach(s => {
+        s.classList.toggle('active', s.dataset.screen === target);
+      });
     }
 
     function toggleLang() {
@@ -694,7 +958,7 @@
       document.documentElement.lang = zh ? 'zh-Hant' : 'en';
       document.getElementById('langBtn').textContent = zh ? 'EN' : '繁中';
       document.getElementById('navBrand').textContent = zh ? '小明記帳' : 'Xiaoming Ledger';
-      document.getElementById('navPreview').textContent = zh ? '畫面預覽' : 'Preview';
+      document.getElementById('navPreview').textContent = zh ? '介面預覽' : 'Preview';
       document.getElementById('navFeatures').textContent = zh ? '核心特色' : 'Features';
       document.getElementById('navDownload').textContent = zh ? '下載方式' : 'Download';
       document.getElementById('navCreator').textContent = zh ? '玉米先生主頁' : 'Mr.corn';
@@ -707,36 +971,25 @@
       document.getElementById('heroDesc').textContent = zh
         ? '離線本機優先、無廣告、無追蹤。結合經典與策展雙首頁排版、多帳本與多幣別帳戶、台灣電子發票自動對獎，以及莫蘭迪色系與內建強制數字字體。'
         : 'Offline-first, zero ads, no tracking. Classic & Atelier home layouts, multi-currency accounts, automatic Taiwan e-invoice checking, Morandi tones, and bundled numeral fonts.';
-      document.getElementById('gateTitle').textContent = zh
-        ? 'Google Play 封閉測試下載步驟'
-        : 'Google Play Closed Test Steps';
-      document.getElementById('gateBadge').textContent = zh
-        ? '需先加入群組'
-        : 'Group Required First';
-      document.getElementById('step1Btn').textContent = zh
-        ? '加入 Google Group（mrcornfriend）'
-        : 'Join Google Group (mrcornfriend)';
+      document.getElementById('gateTitle').textContent = zh ? 'Google Play 封閉測試下載步驟' : 'Google Play Closed Test Steps';
+      document.getElementById('gateBadge').textContent = zh ? '需先加入群組' : 'Group Required First';
+      document.getElementById('step1Btn').textContent = zh ? '加入 Google Group（mrcornfriend）' : 'Join Google Group (mrcornfriend)';
       document.getElementById('step1Note').textContent = zh
         ? '必填：請先使用手機 Play 商店同一個 Google 帳號點擊「加入群組」，否則無法下載。'
         : 'Required: Join using the same Google account signed in to Google Play, or download will be blocked.';
-      document.getElementById('step2Btn').textContent = zh
-        ? '前往 Google Play 參與測試並下載'
-        : 'Open Google Play Testing Page';
+      document.getElementById('step2Btn').textContent = zh ? '前往 Google Play 參與測試並下載' : 'Open Google Play Testing Page';
       document.getElementById('step2Note').textContent = zh
         ? '加入群組後再開啟此連結成為測試人員，即可從 Google Play 安裝與自動更新。'
         : 'After joining, opt in as a tester to install and receive updates via Google Play.';
-      document.getElementById('ctaApk').textContent = zh
-        ? `直接下載 APK (${latestVersion})`
-        : `Direct APK (${latestVersion})`;
-      document.getElementById('dlCardApk').textContent = zh
-        ? `下載 APK (${latestVersion})`
-        : `Download APK (${latestVersion})`;
+      document.getElementById('ctaApk').textContent = zh ? `直接下載 APK (${latestVersion})` : `Direct APK (${latestVersion})`;
+      document.getElementById('dlCardApk').textContent = zh ? `下載 APK (${latestVersion})` : `Download APK (${latestVersion})`;
       document.getElementById('ctaReleases').textContent = zh ? '版本紀錄' : 'Releases';
       document.getElementById('ctaPrivacy').textContent = zh ? '隱私權政策' : 'Privacy';
       document.getElementById('ctaTerms').textContent = zh ? '服務條款' : 'Terms';
-      document.getElementById('featTitle').textContent = zh
-        ? '為每天高頻使用打磨的細節'
-        : 'Refined for high-frequency daily use';
+      document.getElementById('demoCaption').textContent = zh
+        ? '以上預覽皆使用純示範資料呈現，不含任何真實個人帳務。'
+        : 'All previews above use synthetic demo data only.';
+      document.getElementById('featTitle').textContent = zh ? '為每天高頻使用打磨的細節' : 'Refined for high-frequency daily use';
       document.getElementById('dlTitle').textContent = zh ? '選擇下載方式' : 'Choose how to install';
       document.getElementById('footerCopy').textContent = zh
         ? '© 2026 小明記帳 · 由 玉米先生（Mr.corn）獨立開發'
@@ -770,12 +1023,6 @@
             el.href = apk.browser_download_url;
             el.setAttribute('download', apk.name);
           });
-          document.getElementById('ctaApk').textContent = currentLang === 'zh'
-            ? `直接下載 APK (${latestVersion})`
-            : `Direct APK (${latestVersion})`;
-          document.getElementById('dlCardApk').textContent = currentLang === 'zh'
-            ? `下載 APK (${latestVersion})`
-            : `Download APK (${latestVersion})`;
         }
       })
       .catch(() => {});
