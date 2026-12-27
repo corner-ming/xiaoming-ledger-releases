@@ -1035,22 +1035,37 @@
 
     updateThemeBtn();
 
+    function isNewerOrEqual(a, b) {
+      const pa = String(a || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+      const pb = String(b || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+      for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+        const va = pa[i] || 0;
+        const vb = pb[i] || 0;
+        if (va !== vb) return va > vb;
+      }
+      return true;
+    }
+
     fetch('https://api.github.com/repos/corner-ming/xiaoming-ledger-releases/releases/latest')
       .then(r => r.ok ? r.json() : null)
       .then(rel => {
         if (!rel || !Array.isArray(rel.assets)) return;
         const apk = rel.assets.find(a => a.name && a.name.toLowerCase().endsWith('.apk'));
-        if (rel.tag_name) {
+        if (rel.tag_name && isNewerOrEqual(rel.tag_name, latestVersion)) {
           latestVersion = rel.tag_name;
           document.getElementById('heroEyebrow').textContent = currentLang === 'zh'
             ? `Android · 離線本機優先 · ${latestVersion}`
             : `Android · Local-First · ${latestVersion}`;
         }
         if (apk && apk.browser_download_url) {
+          const apkTag = rel.tag_name || latestVersion;
           ['ctaApk', 'dlCardApk'].forEach(id => {
             const el = document.getElementById(id);
             el.href = apk.browser_download_url;
             el.setAttribute('download', apk.name);
+            el.textContent = currentLang === 'zh'
+              ? (id === 'ctaApk' ? `直接下載 APK (${apkTag})` : `下載 APK (${apkTag})`)
+              : (id === 'ctaApk' ? `Direct APK (${apkTag})` : `Download APK (${apkTag})`);
           });
         }
       })
