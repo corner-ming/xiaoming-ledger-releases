@@ -1332,6 +1332,31 @@
     }
     .dl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
 
+    /* Footnotes */
+    .footnotes {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 12px;
+      margin-top: 28px;
+    }
+    .footnotes-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .footnotes-list a {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .fn-mark {
+      color: var(--accent);
+      font-weight: 600;
+      margin-right: 4px;
+    }
     /* Footer */
     footer {
       border-top: 1px solid var(--line);
@@ -2195,7 +2220,7 @@
         <div class="pillar">
           <div class="pillar-num">03</div>
           <h3 data-zh="電子發票與智慧工具" data-en="E-Invoice & Smart Tools">電子發票與智慧工具</h3>
-          <p data-zh="支援截圖分享 OCR、台灣財政部發票自動對獎、多幣別匯率換算、固定收支、代墊報銷與 4 秒復原。" data-en="Share-image OCR, automatic Taiwan e-invoice checking, multi-currency rates, recurring rules, reimbursements, and 4s undo.">支援截圖分享 OCR、台灣財政部發票自動對獎、多幣別匯率換算、固定收支、代墊報銷與 4 秒復原。</p>
+          <p data-zh="支援截圖分享 OCR*1、台灣財政部發票自動對獎*2、多幣別匯率換算、固定收支、代墊報銷與 4 秒復原。" data-en="Share-image OCR*1, automatic Taiwan e-invoice checking*2, multi-currency rates, recurring rules, reimbursements, and 4s undo.">支援截圖分享 OCR*1、台灣財政部發票自動對獎*2、多幣別匯率換算、固定收支、代墊報銷與 4 秒復原。</p>
         </div>
       </div>
     </section>
@@ -2211,7 +2236,7 @@
       </div>
       <div class="dl-card" style="max-width: 100%; border-left: 3px solid var(--accent);">
         <p style="font-family: var(--serif-zh); font-size: clamp(20px, 2.5vw, 26px); font-weight: 600; line-height: 1.55; color: var(--text); margin: 0 0 16px;" data-zh="市面上許多記帳軟體需要付費才能匯出資料，或把 CSV 格式做得雜亂難轉移，目的就是讓你留在他們的系統裡。" data-en="Many budgeting apps lock data exports behind paywalls or messy CSV formats just to keep you inside their ecosystem.">市面上許多記帳軟體需要付費才能匯出資料，或把 CSV 格式做得雜亂難轉移，目的就是讓你留在他們的系統裡。</p>
-        <p style="font-size: 15px; line-height: 1.85; color: var(--muted); margin: 0 0 12px;" data-zh="小明記帳選擇把選擇權還給你自己：所有帳務都能隨時免費匯出標準 CSV 與 JSON，也支援免轉檔直接匯入 8 款常見記帳軟體（Daak 記帳、MOZE 3.0、CWMoney、AndroMoney、記帳城市、麻布記帳、Money Manager、碎碎念記帳／記帳雞）。同時內建未完成紀錄自動草稿保留與重複發票／截圖提醒，專注解決記帳時真正會遇到的問題。" data-en="Xiaoming Ledger gives that choice back to you: export standard CSV and JSON freely anytime, and import directly from 8 popular apps without conversion templates. It also auto-saves unfinished drafts and gently warns on duplicate invoices or screenshots.">小明記帳選擇把選擇權還給你自己：所有帳務都能隨時免費匯出標準 CSV 與 JSON，也支援免轉檔直接匯入 8 款常見記帳軟體（Daak 記帳、MOZE 3.0、CWMoney、AndroMoney、記帳城市、麻布記帳、Money Manager、碎碎念記帳／記帳雞）。同時內建未完成紀錄自動草稿保留與重複發票／截圖提醒，專注解決記帳時真正會遇到的問題。</p>
+        <p style="font-size: 15px; line-height: 1.85; color: var(--muted); margin: 0 0 12px;" data-zh="小明記帳選擇把選擇權還給你自己：所有帳務都能隨時免費匯出標準 CSV 與 JSON，也支援免轉檔直接匯入 8 款常見記帳軟體*3（Daak 記帳、MOZE 3.0、CWMoney、AndroMoney、記帳城市、麻布記帳、Money Manager、碎碎念記帳／記帳雞）。同時內建未完成紀錄自動草稿保留與重複發票／截圖提醒，專注解決記帳時真正會遇到的問題。" data-en="Xiaoming Ledger gives that choice back to you: export standard CSV and JSON freely anytime, and import directly from 8 popular apps*3 without conversion templates. It also auto-saves unfinished drafts and gently warns on duplicate invoices or screenshots.">小明記帳選擇把選擇權還給你自己：所有帳務都能隨時免費匯出標準 CSV 與 JSON，也支援免轉檔直接匯入 8 款常見記帳軟體*3（Daak 記帳、MOZE 3.0、CWMoney、AndroMoney、記帳城市、麻布記帳、Money Manager、碎碎念記帳／記帳雞）。同時內建未完成紀錄自動草稿保留與重複發票／截圖提醒，專注解決記帳時真正會遇到的問題。</p>
         <p style="font-size: 14px; color: var(--accent); font-weight: 500; margin: 0 0 4px;" data-zh="非常感謝願意一直支持的你們" data-en="Thank you sincerely for your continued support.">非常感謝願意一直支持的你們</p>
         <p style="font-size: 14px; color: var(--accent); font-weight: 600; margin: 0;" data-zh="玉米先生" data-en="Mr.corn">玉米先生</p>
       </div>
@@ -2229,7 +2254,7 @@
       <div class="download-grid">
         <div class="dl-card">
           <h3 data-zh="Google Play 封閉測試（推薦）" data-en="Google Play Closed Test (Recommended)">Google Play 封閉測試（推薦）</h3>
-          <p data-zh="因目前處於封閉測試階段，請務必「先加入 Google Group」，再開啟測試下載頁，否則 Play 商店會顯示無法存取。" data-en="While in Closed Testing, you must join the Google Group first before opening the Play testing link, or Google Play will block access.">因目前處於封閉測試階段，請務必「先加入 Google Group」，再開啟測試下載頁，否則 Play 商店會顯示無法存取。</p>
+          <p data-zh="因目前處於封閉測試階段，請務必「先加入 Google Group」，再開啟測試下載頁，否則 Play 商店會顯示無法存取*4。" data-en="While in Closed Testing, you must join the Google Group first before opening the Play testing link, or Google Play will block access*4.">因目前處於封閉測試階段，請務必「先加入 Google Group」，再開啟測試下載頁，否則 Play 商店會顯示無法存取*4。</p>
           <div class="dl-actions">
             <a class="step-btn primary" href="https://groups.google.com/g/mrcornfriend" target="_blank" rel="noopener" data-zh="1. 加入測試群組" data-en="1. Join Group">1. 加入測試群組</a>
             <a class="step-btn secondary" href="https://play.google.com/apps/testing/com.xiaoming.ledger" target="_blank" rel="noopener" data-zh="2. Play 測試下載" data-en="2. Open Play Test">2. Play 測試下載</a>
@@ -2237,13 +2262,22 @@
         </div>
         <div class="dl-card">
           <h3 data-zh="GitHub Releases 安裝檔（APK）" data-en="Direct APK (GitHub Releases)">GitHub Releases 安裝檔（APK）</h3>
-          <p data-zh="由 GitHub Releases 官方倉庫發布，支援直接下載安裝並可隨時查看完整版本更新紀錄。" data-en="Published directly via GitHub Releases with full changelogs and instant offline installation.">由 GitHub Releases 官方倉庫發布，支援直接下載安裝並可隨時查看完整版本更新紀錄。</p>
+          <p data-zh="由 GitHub Releases 官方倉庫發布，支援直接下載安裝並可隨時查看完整版本更新紀錄*4。" data-en="Published directly via GitHub Releases with full changelogs and instant offline installation*4.">由 GitHub Releases 官方倉庫發布，支援直接下載安裝並可隨時查看完整版本更新紀錄*4。</p>
           <div class="dl-actions">
             <a class="step-btn secondary" id="dlCardApk" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/latest" target="_blank" rel="noopener">GitHub Releases 下載 APK</a>
             <a class="step-btn secondary" href="https://github.com/corner-ming/xiaoming-ledger-releases/releases/latest" target="_blank" rel="noopener" data-zh="查看版本紀錄" data-en="View Releases">查看版本紀錄</a>
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="footnotes" id="footnotes" aria-label="備註">
+      <ul class="footnotes-list">
+        <li data-zh="*1 截圖 OCR 辨識結果可能因各支付 App 版面更新、字體或解析度差異而有所出入，儲存前請協助核對金額與日期。" data-en="*1 Screenshot OCR accuracy may vary due to payment app UI changes, fonts, or image resolution; please verify amounts and dates before saving.">*1 截圖 OCR 辨識結果可能因各支付 App 版面更新、字體或解析度差異而有所出入，儲存前請協助核對金額與日期。</li>
+        <li data-zh="*2 台灣電子發票自動對獎需連線取得公開中獎號碼，實際獎項與兌獎規則仍以財政部官方公告為準。" data-en="*2 Taiwan e-invoice auto-checking requires network access to public winning numbers; official Ministry of Finance announcements prevail.">*2 台灣電子發票自動對獎需連線取得公開中獎號碼，實際獎項與兌獎規則仍以財政部官方公告為準。</li>
+        <li data-zh="*3 8 款第三方記帳軟體 CSV 直接匯入係依目前常見匯出格式設計，若他牌軟體未來改版更動欄位或編碼，可能暫時失效，歡迎至 GitHub 回報以協助更新相容性。" data-en="*3 Direct CSV import from 8 third-party apps is based on their current export schemas; future updates to those apps may break compatibility—feel free to report issues on GitHub.">*3 8 款第三方記帳軟體 CSV 直接匯入係依目前常見匯出格式設計，若他牌軟體未來改版更動欄位或編碼，可能暫時失效，歡迎至 GitHub 回報以協助更新相容性。</li>
+        <li data-zh="*4 Google Play 版含輕量原生進階廣告（可於設定頁自願觀看獎勵廣告換取 72 小時免廣告）；GitHub Releases 直裝版目前提供無廣告建置，兩版本地資料格式完全相通。" data-en="*4 The Google Play build includes light Native Advanced ads (with an optional rewarded ad for a 72-hour ad-free pass); the GitHub Releases direct APK is currently built ad-free. Local data is fully compatible between both.">*4 Google Play 版含輕量原生進階廣告（可於設定頁自願觀看獎勵廣告換取 72 小時免廣告）；GitHub Releases 直裝版目前提供無廣告建置，兩版本地資料格式完全相通。</li>
+      </ul>
     </section>
   </main>
 
@@ -2261,7 +2295,7 @@
 
   <script>
     let currentLang = 'zh';
-    let latestVersion = 'v8.3.0';
+    let latestVersion = 'v8.3.3';
     let releasedApkTag = null;
 
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
