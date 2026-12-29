@@ -901,33 +901,28 @@
 
         <div class="showcase">
           <div class="phone-frame" aria-label="Synthetic demo preview">
-            <!-- Classic Home -->
+            <!-- Classic Home (v8.2.8) -->
             <div class="mock-screen active" data-screen="classic">
               <div class="mock-top">
                 <span data-zh="日常帳本" data-en="Daily Ledger">日常帳本</span>
-                <span class="mock-sub" data-zh="天 · 12/27" data-en="Day · Dec 27">天 · 12/27</span>
+                <span class="mock-sub" data-zh="月 · 12月 ·••••" data-en="Month · Dec ·••••">月 · 12月 ·••••</span>
               </div>
               <div>
-                <div class="mock-label" data-zh="本期支出" data-en="SPENDING">本期支出</div>
-                <div class="mock-hero-amt">NT$280</div>
+                <div class="mock-label" data-zh="本月支出" data-en="THIS MONTH SPENT">本月支出</div>
+                <div class="mock-hero-amt">NT$12,480</div>
+                <div style="font-size:11px;margin-top:2px;color:var(--muted);"><span style="color:var(--income);font-weight:600;" data-zh="收 NT$42,000" data-en="In NT$42,000">收 NT$42,000</span> · <span data-zh="結餘 +NT$29,520" data-en="Net +NT$29,520">結餘 +NT$29,520</span></div>
               </div>
-              <div class="mock-bars" aria-hidden="true">
-                <div class="mock-bar" style="height:40%"></div>
-                <div class="mock-bar" style="height:68%"></div>
-                <div class="mock-bar" style="height:30%"></div>
-                <div class="mock-bar" style="height:82%"></div>
-                <div class="mock-bar" style="height:50%"></div>
-                <div class="mock-bar" style="height:60%"></div>
-                <div class="mock-bar active" style="height:45%"></div>
+              <div style="height:4px;border-radius:2px;background:var(--line);overflow:hidden;">
+                <div style="width:62%;height:100%;background:var(--accent);"></div>
               </div>
               <div class="mock-rows">
-                <div class="mock-row"><div><span data-zh="午餐便當" data-en="Lunch Box">午餐便當</span><small data-zh="現金 · 12:20" data-en="Cash · 12:20">現金 · 12:20</small></div><span class="amt-exp">−NT$120</span></div>
-                <div class="mock-row"><div><span data-zh="捷運通勤" data-en="Metro Ride">捷運通勤</span><small data-zh="悠遊卡 · 08:42" data-en="Transit · 08:42">悠遊卡 · 08:42</small></div><span class="amt-exp">−NT$35</span></div>
-                <div class="mock-row"><div><span data-zh="手沖咖啡" data-en="Pour-over Coffee">手沖咖啡</span><small data-zh="信用卡 · 15:10" data-en="Card · 15:10">信用卡 · 15:10</small></div><span class="amt-exp">−NT$125</span></div>
+                <div class="mock-row" style="border-left:3px solid #D97757;padding-left:8px;"><div><span data-zh="午餐便當" data-en="Lunch Box">午餐便當</span><small data-zh="現金 · 12:20" data-en="Cash · 12:20">現金 · 12:20</small></div><span class="amt-exp">−NT$120</span></div>
+                <div class="mock-row" style="border-left:3px solid #5B8DB8;padding-left:8px;"><div><span data-zh="捷運通勤" data-en="Metro Ride">捷運通勤</span><small data-zh="悠遊卡 · 08:42" data-en="Transit · 08:42">悠遊卡 · 08:42</small></div><span class="amt-exp">−NT$35</span></div>
+                <div class="mock-row" style="border-left:3px solid #7C9070;padding-left:8px;"><div><span data-zh="手沖咖啡" data-en="Pour-over Coffee">手沖咖啡</span><small data-zh="街口支付 · 15:10" data-en="JKOPay · 15:10">街口支付 · 15:10</small></div><span class="amt-exp">−NT$125</span></div>
               </div>
             </div>
 
-            <!-- Atelier Home -->
+            <!-- Atelier Home (v8.2.8) -->
             <div class="mock-screen" data-screen="atelier">
               <div class="mock-top">
                 <span data-zh="策展新版" data-en="Atelier Home">策展新版</span>
@@ -936,12 +931,12 @@
               <div class="mock-dual">
                 <div>
                   <div class="mock-label" data-zh="支出" data-en="EXPENSE">支出</div>
-                  <div style="font-family:var(--serif-en);font-size:26px;font-weight:600;">NT$12,480</div>
+                  <div style="font-family:var(--serif-en);font-size:24px;font-weight:600;">NT$12,480</div>
                 </div>
                 <div class="mock-divider-v"></div>
                 <div>
                   <div class="mock-label" data-zh="結餘" data-en="BALANCE">結餘</div>
-                  <div style="font-family:var(--serif-en);font-size:26px;font-weight:600;color:var(--income);">+NT$29,520</div>
+                  <div style="font-family:var(--serif-en);font-size:24px;font-weight:600;color:var(--income);">+NT$29,520</div>
                 </div>
               </div>
               <div class="mock-bars" aria-hidden="true">
@@ -954,19 +949,19 @@
                 <div class="mock-bar" style="height:48%"></div>
               </div>
               <div class="mock-rows">
-                <div class="mock-row"><div><span data-zh="超市採買" data-en="Groceries">超市採買</span><small data-zh="12/26 · 飲食" data-en="Dec 26 · Food">12/26 · 飲食</small></div><span class="amt-exp">−NT$640</span></div>
-                <div class="mock-row"><div><span data-zh="設計接案" data-en="Freelance">設計接案</span><small data-zh="12/25 · 收入" data-en="Dec 25 · Income">12/25 · 收入</small></div><span class="amt-inc">+NT$8,000</span></div>
+                <div class="mock-row" style="border-left:3px solid #D97757;padding-left:8px;"><div><span data-zh="超市採買" data-en="Groceries">超市採買</span><small data-zh="12/26 · 飲食" data-en="Dec 26 · Food">12/26 · 飲食</small></div><span class="amt-exp">−NT$640</span></div>
+                <div class="mock-row" style="border-left:3px solid #16A34A;padding-left:8px;"><div><span data-zh="設計接案" data-en="Freelance">設計接案</span><small data-zh="12/25 · 收入" data-en="Dec 25 · Income">12/25 · 收入</small></div><span class="amt-inc">+NT$8,000</span></div>
               </div>
             </div>
 
-            <!-- Add Record -->
+            <!-- Add Record (v8.2.8) -->
             <div class="mock-screen" data-screen="add">
               <div class="mock-top">
-                <span data-zh="快速記帳" data-en="Quick Add">快速記帳</span>
-                <span class="mock-sub" data-zh="支出 · 現金" data-en="Expense · Cash">支出 · 現金</span>
+                <span data-zh="支出 · 收入 · 轉帳" data-en="Exp · Inc · Transfer">支出 · 收入 · 轉帳</span>
+                <span class="mock-sub" data-zh="草稿自動保存" data-en="Auto Draft">草稿自動保存</span>
               </div>
               <div style="display:flex;justify-content:space-between;align-items:baseline;">
-                <span class="mock-label">TWD</span>
+                <span class="mock-label">TWD · 現金</span>
                 <span class="mock-hero-amt">NT$135</span>
               </div>
               <div class="mock-grid-cat">
@@ -982,43 +977,50 @@
               <div class="mock-keys" aria-hidden="true">
                 <div class="mock-key">7</div><div class="mock-key">8</div><div class="mock-key">9</div><div class="mock-key">+</div>
                 <div class="mock-key">4</div><div class="mock-key">5</div><div class="mock-key">6</div><div class="mock-key">−</div>
-                <div class="mock-key">1</div><div class="mock-key">2</div><div class="mock-key">3</div><div class="mock-key">⌫</div>
+                <div class="mock-key">1</div><div class="mock-key">2</div><div class="mock-key">3</div><div class="mock-key">AC</div>
                 <div class="mock-key cta" data-zh="儲存紀錄" data-en="Save Entry">儲存紀錄</div>
               </div>
             </div>
 
-            <!-- Statistics -->
+            <!-- Statistics (v8.2.8) -->
             <div class="mock-screen" data-screen="stats">
               <div class="mock-top">
-                <span data-zh="統計分析" data-en="Statistics">統計分析</span>
-                <span class="mock-sub" data-zh="已排除轉帳" data-en="Transfers Excl.">已排除轉帳</span>
+                <span data-zh="統計 · 28 天" data-en="Stats · 28d">統計 · 28 天</span>
+                <span class="mock-sub" data-zh="報表" data-en="Report">報表</span>
               </div>
-              <div>
-                <div class="mock-label" data-zh="儲蓄率 · 本月" data-en="SAVINGS RATE">儲蓄率 · 本月</div>
-                <div class="mock-hero-amt" style="color:var(--income);">68%</div>
+              <div style="display:flex;height:7px;border-radius:4px;overflow:hidden;gap:2px;">
+                <div style="width:38%;background:#D97757;"></div>
+                <div style="width:29%;background:#6E8275;"></div>
+                <div style="width:15%;background:#5B8DB8;"></div>
+                <div style="width:18%;background:#D4B483;"></div>
               </div>
               <div class="mock-rows">
-                <div class="mock-row"><span data-zh="飲食 38%" data-en="Food 38%">飲食 38%</span><span class="amt-exp">NT$4,740</span></div>
-                <div class="mock-row"><span data-zh="居家 29%" data-en="Housing 29%">居家 29%</span><span class="amt-exp">NT$3,620</span></div>
-                <div class="mock-row"><span data-zh="交通 15%" data-en="Transit 15%">交通 15%</span><span class="amt-exp">NT$1,870</span></div>
-                <div class="mock-row"><span data-zh="3 個月虛線預估" data-en="3M dashed est.">3 個月虛線預估</span><span style="color:var(--accent);font-weight:600;">NT$184k</span></div>
+                <div class="mock-row"><span data-zh="飲食 · 38%" data-en="Food · 38%">飲食 · 38%</span><span class="amt-exp">NT$4,740</span></div>
+                <div class="mock-row"><span data-zh="居家 · 29%" data-en="Housing · 29%">居家 · 29%</span><span class="amt-exp">NT$3,620</span></div>
+                <div class="mock-row"><span data-zh="交通 · 15%" data-en="Transit · 15%">交通 · 15%</span><span class="amt-exp">NT$1,870</span></div>
+                <div class="mock-row"><span data-zh="淨資產趨勢 · Y 軸" data-en="Net Worth · Y-axis">淨資產趨勢 · Y 軸</span><span style="color:var(--accent);font-weight:600;">NT$184k</span></div>
               </div>
             </div>
 
-            <!-- Multi-currency Accounts -->
+            <!-- Multi-currency Accounts (v8.2.8) -->
             <div class="mock-screen" data-screen="accounts">
               <div class="mock-top">
-                <span data-zh="多幣別帳戶" data-en="Accounts">多幣別帳戶</span>
+                <span data-zh="帳戶總覽" data-en="Accounts">帳戶總覽</span>
                 <span class="mock-sub" data-zh="示範資料" data-en="Demo Data">示範資料</span>
               </div>
               <div>
                 <div class="mock-label" data-zh="總資產" data-en="NET WORTH">總資產</div>
                 <div class="mock-hero-amt">NT$162,400</div>
               </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;text-align:center;padding:6px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:10.5px;color:var(--muted);">
+                <div data-zh="固定收支" data-en="Recurring">固定收支</div>
+                <div data-zh="代墊報銷" data-en="Reimburse">代墊報銷</div>
+                <div data-zh="存錢罐" data-en="Goals">存錢罐</div>
+              </div>
               <div class="mock-rows">
-                <div class="mock-row"><div><span data-zh="日常銀行" data-en="Checking">日常銀行</span><small>TWD</small></div><span>NT$128,000</span></div>
-                <div class="mock-row"><div><span data-zh="旅遊外幣" data-en="Travel JPY">旅遊外幣</span><small>≈ NT$19,400</small></div><span>¥92,000</span></div>
-                <div class="mock-row"><div><span data-zh="隨身現金" data-en="Cash">隨身現金</span><small>TWD</small></div><span>NT$15,000</span></div>
+                <div class="mock-row" style="border-left:3px solid #16A34A;padding-left:8px;"><div><span data-zh="日常銀行" data-en="Checking">日常銀行</span><small>TWD</small></div><span>NT$128,000</span></div>
+                <div class="mock-row" style="border-left:3px solid #5B8DB8;padding-left:8px;"><div><span data-zh="旅遊外幣" data-en="Travel JPY">旅遊外幣</span><small>≈ NT$19,400</small></div><span>¥92,000</span></div>
+                <div class="mock-row" style="border-left:3px solid #7C9070;padding-left:8px;"><div><span data-zh="隨身現金" data-en="Cash">隨身現金</span><small>TWD</small></div><span>NT$15,000</span></div>
               </div>
             </div>
           </div>
@@ -1136,7 +1138,7 @@
         <div class="section-index">Data Freedom</div>
       </div>
       <div class="dl-card" style="max-width: 100%; border-left: 3px solid var(--accent);">
-        <p style="font-size: 15px; line-height: 1.85; color: var(--text); margin: 0 0 12px;" data-zh="市面上許多記帳軟體需要付費才能匯出資料，或把 CSV 格式做得雜亂難轉移，目的就是讓你留在他們的系統裡。" data-en="Many budgeting apps lock data exports behind paywalls or messy CSV formats just to keep you inside their ecosystem.">市面上許多記帳軟體需要付費才能匯出資料，或把 CSV 格式做得雜亂難轉移，目的就是讓你留在他們的系統裡。</p>
+        <p style="font-family: var(--serif-zh); font-size: clamp(20px, 2.5vw, 26px); font-weight: 600; line-height: 1.55; color: var(--text); margin: 0 0 16px;" data-zh="市面上許多記帳軟體需要付費才能匯出資料，或把 CSV 格式做得雜亂難轉移，目的就是讓你留在他們的系統裡。" data-en="Many budgeting apps lock data exports behind paywalls or messy CSV formats just to keep you inside their ecosystem.">市面上許多記帳軟體需要付費才能匯出資料，或把 CSV 格式做得雜亂難轉移，目的就是讓你留在他們的系統裡。</p>
         <p style="font-size: 15px; line-height: 1.85; color: var(--muted); margin: 0 0 12px;" data-zh="小明記帳選擇把選擇權還給你自己：所有帳務都能隨時免費匯出標準 CSV 與 JSON，也支援免轉檔直接匯入 8 款常見記帳軟體（Daak 記帳、MOZE 3.0、CWMoney、AndroMoney、記帳城市、麻布記帳、Money Manager、碎碎念記帳／記帳雞）。同時內建未完成紀錄自動草稿保留與重複發票／截圖提醒，專注解決記帳時真正會遇到的問題。" data-en="Xiaoming Ledger gives that choice back to you: export standard CSV and JSON freely anytime, and import directly from 8 popular apps without conversion templates. It also auto-saves unfinished drafts and gently warns on duplicate invoices or screenshots.">小明記帳選擇把選擇權還給你自己：所有帳務都能隨時免費匯出標準 CSV 與 JSON，也支援免轉檔直接匯入 8 款常見記帳軟體（Daak 記帳、MOZE 3.0、CWMoney、AndroMoney、記帳城市、麻布記帳、Money Manager、碎碎念記帳／記帳雞）。同時內建未完成紀錄自動草稿保留與重複發票／截圖提醒，專注解決記帳時真正會遇到的問題。</p>
         <p style="font-size: 14px; color: var(--accent); font-weight: 500; margin: 0 0 4px;" data-zh="非常感謝願意一直支持的你們" data-en="Thank you sincerely for your continued support.">非常感謝願意一直支持的你們</p>
         <p style="font-size: 14px; color: var(--accent); font-weight: 600; margin: 0;" data-zh="玉米先生" data-en="Mr.corn">玉米先生</p>
